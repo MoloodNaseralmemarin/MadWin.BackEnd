@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Services\IProductService.cs~RF77cd9d.TMP" />
+  </ItemGroup>
+
+  <!-- ⚠️ موقت: CartService هنوز ISession/Controller را می‌شناسد؛ بعد از انتقال حذف می‌شود. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MadWin.Core\MadWin.Core.csproj" />
+  </ItemGroup>
+
+</Project>
