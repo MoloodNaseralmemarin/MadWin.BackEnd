@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -21,5 +21,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Ghasedak.Core" Version="1.1.4.2" />  </ItemGroup>
+    <PackageReference Include="Ghasedak.Core" Version="1.1.4.2" />  
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" /></ItemGroup>
 </Project>
