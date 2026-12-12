@@ -1,0 +1,232 @@
+﻿@using MadWin.Core.DTOs.Fators
+@model FactorSummaryViewModel
+
+@{
+    var factor = Model.FactorSummaryForAdmin?.FactorSummary?.FirstOrDefault();
+    var factorId = factor?.FactorId ?? 0;
+    var totalPrice = factor?.SubTotal ?? 0M;
+    var hasItems = factor != null && factor.FactorDetails?.Any() == true;
+}
+@Html.AntiForgeryToken() <!-- توکن CSRF -->
+<div class="container my-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i> خانه</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a asp-controller="Factors" asp-action="Index"><i class="fa fa-file-invoice"></i> فاکتورها</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page"><i class="fa fa-shopping-cart"></i> سبد خرید</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <partial name="_SideBar" />
+        <div class="col-lg-9">
+            @if (hasItems)
+            {
+                <input type="hidden" id="factorId" value="@factorId" />
+                <div class="card shadow border-0 rounded-3">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fa fa-shopping-basket"></i> خلاصه فاکتور</h5>
+                        <span class="badge bg-light text-dark">شماره فاکتور: @factorId</span>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th><input type="checkbox" id="selectAll" /></th>
+                                        <th>محصول</th>
+                                        <th>قیمت واحد</th>
+                                        <th>تعداد</th>
+                                        <th>قیمت کل</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var detail in factor.FactorDetails)
+                                    {
+                                        <tr>
+                                            <td><input type="checkbox" class="delete-checkbox" value="@detail.Id" /></td>
+                                            <td>@detail.ProductTitle</td>
+                                            <td>@detail.Price.ToString("N0") ریال</td>
+                                            <td>@detail.Quantity</td>
+                                            <td>@detail.TotalPrice.ToString("N0") ریال</td>
+                                            <td class="text-center">
+                                                <a onclick="removeItems(@detail.Id)" style="cursor:pointer;"><i class="fa fa-trash text-danger"></i></a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                            <!-- روش ارسال -->
+                            <div class="mt-3">
+                                <h6>روش ارسال:</h6>
+                                @if (Model.DeliveryMethods?.Any() == true)
+                                {
+                                    <div class="radio-groups">
+                                        @foreach (var delivery in Model.DeliveryMethods)
+                                        {
+                                            <input type="radio" name="selection" value="@delivery.DeliveryId" id="delivery_@delivery.DeliveryId" />
+                                            <label for="delivery_@delivery.DeliveryId">@delivery.Name</label>
+                                        }
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- کد تخفیف -->
+                            <div class="mt-3">
+                                <h6>کد تخفیف:</h6>
+                                <input type="text" id="discountCode" class="form-control mb-2" placeholder="کد تخفیف را وارد کنید" />
+                                <button id="applyDiscountBtn" class="btn btn-primary w-100 py-2">اعمال کد تخفیف</button>
+                            </div>
+
+                            <!-- جمع کل و پرداخت -->
+                            <div class="mt-4 w-100" style="max-width:500px; margin:auto;">
+                                <table class="table table-bordered text-center">
+                                    <tr>
+                                        <td><strong>جمع کل قبل از تخفیف :</strong></td>
+                                        <td id="SubtotalPrice">@totalPrice.ToString("N0")</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>مبلغ تخفیف :</strong></td>
+                                        <td><span id="disTotal">0</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>هزینه ارسال :</strong></td>
+                                        <td><span id="deliveryPrice">0</span></td>
+                                    </tr>
+                                    <tr class="h4 text-primary">
+                                        <td colspan="2"><strong>مبلغ قابل پرداخت :</strong> <span id="sumOrder">0</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <button class="btn btn-success w-100 py-2" id="postButton">پرداخت آنلاین</button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning text-center mt-5" role="alert">
+                    <i class="fa fa-info-circle fa-2x mb-2"></i>
+                    <h5>سبد خرید شما خالی است.</h5>
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-primary mt-3"><i class="fa fa-shopping-bag"></i> مشاهده محصولات</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            const parseNumber = text => Number(text.replace(/,/g,'').replace(/[^\d.-]/g,'')) || 0;
+            const updateTotal = () => {
+                const subtotal = parseNumber($("#SubtotalPrice").text());
+                const delivery = parseNumber($("#deliveryPrice").text());
+                const discount = parseNumber($("#disTotal").text());
+                const total = subtotal - discount + delivery;
+                $("#sumOrder, #sumOrderBtn").text(total.toLocaleString());
+            };
+
+            updateTotal();
+
+            window.removeItems = function(ids) {
+                if (!ids || (Array.isArray(ids) && ids.length === 0)) {
+                    toastr.warning('هیچ موردی انتخاب نشده است.');
+                    return;
+                }
+                if (!Array.isArray(ids)) ids = [ids];
+                const factorId = $("#factorId").val();
+                $.ajax({
+                    url: '/Factors/RemoveItemsByFactor',
+                    type: 'POST',
+                    data: { factorDetailIds: ids, factorId },
+                    traditional: true,
+                    success: function(res) {
+                        if(res.success) location.reload();
+                        else toastr.error(res.message || 'خطا در حذف آیتم‌ها.');
+                    }
+                });
+            };
+
+            // انتخاب همه چک‌باکس‌ها
+            $("#selectAll").on("change", function() {
+                $(".delete-checkbox").prop("checked", this.checked);
+            });
+
+            // حذف انتخاب‌شده‌ها
+            $(document).on("click", "#deleteSelected", function() {
+                const selected = $(".delete-checkbox:checked").map(function(){ return $(this).val(); }).get();
+                removeItems(selected);
+            });
+
+            // تغییر روش ارسال
+            $("input:radio[name=selection]").change(function() {
+                const deliveryId = $(this).val();
+                $.get('/Home/GetDeliveryPrice', { deliveryId }, function(res) {
+                    if(res.success) { $("#deliveryPrice").text(res.price.toLocaleString()); updateTotal(); }
+                    else toastr.error(res.message || 'خطا در دریافت هزینه ارسال');
+                });
+            });
+
+            // اعمال کد تخفیف
+      
+        $(document).on("click", ".applyDiscountBtn", function (e) {
+            e.preventDefault();
+
+            const discountCode = $(".discountCode").first().val().trim();
+            if (!discountCode) return toastr.warning("کد تخفیف را وارد کنید.");
+
+            $.ajax({
+                url: "/Factors/UseDiscountForFactor",
+                type: "POST",
+                data: { factorId, discountCode, __RequestVerificationToken: token }
+            }).done(res => {
+                if (res.success) {
+                    $("#disTotal").text(formatCurrency(res.discountAmount));
+                    updateTotal();
+                    toastr.success(res.message || "تخفیف اعمال شد.");
+                } else {
+                    toastr.error(res.message || "کد تخفیف معتبر نیست.");
+                }
+            }).fail(() => toastr.error("خطا در ارتباط با سرور"));
+        });
+
+
+            // پرداخت آنلاین
+            $("#postButton").click(function(){
+                const factorId = $("#factorId").val();
+                const deliveryId = $("input[name=selection]:checked").val();
+                if(!factorId || !deliveryId){ toastr.warning("فاکتور یا روش ارسال معتبر نیست"); return; }
+                const sumOrder = parseNumber($("#sumOrder").text());
+
+                $.ajax({
+                    url:'/Payment/ProcessPayment',
+                    type:'POST',
+                    contentType:'application/json',
+                    data: JSON.stringify({ invoiceId: factorId, deliveryId, sumOrder, source:'factor' }),
+                    headers: { 'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() || '' },
+                    success: function(res){ if(res.success) window.location.href = res.redirectUrl; else toastr.error(res.message); },
+                    error: function(xhr) {
+                        if(xhr.status===401){ toastr.error("برای پرداخت باید وارد حساب کاربری شوید."); window.location.href="/Account/Login"; }
+                        else if(xhr.status===403) toastr.error("دسترسی غیرمجاز.");
+                        else toastr.error("خطایی در ارسال درخواست رخ داد.");
+                    }
+                });
+            });
+
+        });
+    </script>
+}
