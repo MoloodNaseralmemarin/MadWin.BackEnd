@@ -1,7 +1,7 @@
-﻿using MadWin.Core.DTOs.ProductGroups;
-using MadWin.Core.DTOs.Products;
-using MadWin.Core.Entities.Products;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.ProductGroups;
+using MadWin.Domain.DTOs.Products;
+using MadWin.Domain.Entities.Products;
+using MadWin.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;

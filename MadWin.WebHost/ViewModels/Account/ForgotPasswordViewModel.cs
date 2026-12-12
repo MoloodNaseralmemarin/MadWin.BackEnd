@@ -1,7 +1,7 @@
-﻿using MadWin.Core.Common;
+﻿using MadWin.Domain.Common;
 using System.ComponentModel.DataAnnotations;
 
-namespace Shop2City.WebHost.ViewModels.Account
+namespace MadWin.WebHost.ViewModels.Account
 {
     #region ForgotPasswordViewModel
     public class ForgotPasswordViewModel

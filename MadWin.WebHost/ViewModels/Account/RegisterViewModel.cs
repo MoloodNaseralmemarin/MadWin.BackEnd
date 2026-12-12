@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Shop2City.WebHost.ViewModels.Account
+namespace MadWin.WebHost.ViewModels.Account
 {
     public class RegisterViewModel
     {

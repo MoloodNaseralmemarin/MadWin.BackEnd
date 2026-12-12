@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using MadWin.Core.Entities.Properties;
+using MadWin.Domain.Entities.Properties;
 
 
-namespace Shop2City.Core.Services.PropertyTechnicalProducts
+namespace MadWin.Infrastructure.Repositories.Services.PropertyTechnicalProducts
 {
     public interface IPropertyTechnicalProductService
     {

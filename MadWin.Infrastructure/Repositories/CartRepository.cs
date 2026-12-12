@@ -1,5 +1,5 @@
-﻿using MadWin.Core.Entities.CartItems.Core.Entities;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.Entities.CartItems;
+using MadWin.Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;

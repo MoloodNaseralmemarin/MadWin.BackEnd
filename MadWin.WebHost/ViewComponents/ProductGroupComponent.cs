@@ -1,9 +1,9 @@
 ﻿using System.Threading.Tasks;
 using MadWin.Application.Services;
 using Microsoft.AspNetCore.Mvc;
-using Shop2City.Core.Services.Products;
+using MadWin.Application.Services.Products;
 
-namespace Shop2City.Web.ViewComponents
+namespace MadWin.WebHost.ViewComponents
 {
     public class ProductGroupComponent:ViewComponent
     {

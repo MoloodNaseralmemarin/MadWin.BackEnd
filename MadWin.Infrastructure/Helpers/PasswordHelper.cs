@@ -2,7 +2,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Shop2City.Core.Security
+namespace MadWin.Infrastructure.Helpers
 {
     public static class PasswordHelper
     {

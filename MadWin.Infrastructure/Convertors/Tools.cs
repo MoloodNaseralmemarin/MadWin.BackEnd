@@ -7,7 +7,7 @@ public  class Tools
     {
         _context = context;
     }
-    public MadWin.Core.Entities.Settings.Setting GetTools()
+    public MadWin.Domain.Entities.Settings.Setting GetTools()
     {
         var q = _context.Setting.FirstOrDefault();
         return q;

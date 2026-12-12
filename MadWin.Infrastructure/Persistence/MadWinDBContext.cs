@@ -1,18 +1,18 @@
-﻿using MadWin.Core.Entities.Advices;
-using MadWin.Core.Entities.CommissionRates;
-using MadWin.Core.Entities.CurtainComponents;
-using MadWin.Core.Entities.DeliveryMethods;
-using MadWin.Core.Entities.Discounts;
-using MadWin.Core.Entities.Factors;
-using MadWin.Core.Entities.Orders;
-using MadWin.Core.Entities.Permissions;
-using MadWin.Core.Entities.Products;
-using MadWin.Core.Entities.Properties;
-using MadWin.Core.Entities.SentMessages;
-using MadWin.Core.Entities.Settings;
-using MadWin.Core.Entities.Slideshows;
-using MadWin.Core.Entities.Transactions;
-using MadWin.Core.Entities.Users;
+﻿using MadWin.Domain.Entities.Advices;
+using MadWin.Domain.Entities.CommissionRates;
+using MadWin.Domain.Entities.CurtainComponents;
+using MadWin.Domain.Entities.DeliveryMethods;
+using MadWin.Domain.Entities.Discounts;
+using MadWin.Domain.Entities.Factors;
+using MadWin.Domain.Entities.Orders;
+using MadWin.Domain.Entities.Permissions;
+using MadWin.Domain.Entities.Products;
+using MadWin.Domain.Entities.Properties;
+using MadWin.Domain.Entities.SentMessages;
+using MadWin.Domain.Entities.Settings;
+using MadWin.Domain.Entities.Slideshows;
+using MadWin.Domain.Entities.Transactions;
+using MadWin.Domain.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 
 

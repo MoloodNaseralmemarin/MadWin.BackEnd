@@ -1,5 +1,5 @@
 using MadWin.Api.Contracts;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

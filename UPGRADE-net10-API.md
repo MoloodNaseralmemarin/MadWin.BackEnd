@@ -1,123 +1,153 @@
-# ارتقا به .NET 10 و افزودن MadWin.Api
+# ارتقا به .NET 10، افزودن MadWin.Api و تغییر نام Core → Domain
 
 تاریخ: ۱۲ آذر ۱۴۰۵ — مسیر: `F:\16-MadWin\MadWin-BackEnd`
 
-## نتیجه
+## وضعیت فعلی
 
-- `dotnet build MadWin.sln` در **Debug** و **Release** بدون خطا (۰ error).
-- API واقعاً اجرا و تست شد: `/api/products` روی دیتابیس واقعی `panahpla_MadWinDB` داده برگرداند (`200`)، `/health` = `Healthy`، `/api/auth/me` بدون توکن = `401`، لاگین اشتباه = `401`.
-- WebHost با `Program.cs` جدید بالا آمد و صفحهٔ اصلی `200` داد.
+- `dotnet build MadWin.sln` در **Debug** و **Release**: ۰ error.
+- هر دو میزبان اجرا و تست شدند:
+  - API: `/api/products`، `/api/products/{id}`، `/health`، `/openapi/v1.json` → `200`
+  - API: `/api/auth/me` و لاگین اشتباه → `401`
+  - WebHost: `/` (۵۶ کیلوبایت HTML)، `/Login`، `/Admin/Users` → `200`
+- ساختار لایه‌ها: `MadWin.Domain` → `MadWin.Application` → `MadWin.Infrastructure` → (`MadWin.WebHost` + `MadWin.Api`)
 
 ---
 
-## ۱) ارتقای نسخه‌ها
+## ۱) تغییر نام `MadWin.Core` → `MadWin.Domain`
+
+| قبل | بعد |
+|---|---|
+| پوشه `MadWin.Core` | `MadWin.Domain` |
+| `MadWin.Core.csproj` | `MadWin.Domain.csproj` |
+| namespace `MadWin.Core.*` | `MadWin.Domain.*` |
+| ۲۵۰ فایل با namespace/using قدیمی | به‌روزرسانی شد |
+| `MadWin.sln` و همهٔ `ProjectReference`ها | به‌روزرسانی شد |
+
+### پاک‌سازی `Shop2City.*` (۱۰۰ فایل)
+
+| namespace قدیمی | namespace جدید |
+|---|---|
+| `Shop2City.Core.DTOs.*` | `MadWin.Domain.DTOs.*` |
+| `Shop2City.Core.Generator` | `MadWin.Domain.Generator` |
+| `Shop2City.Core.Senders` | `MadWin.Domain.Senders` |
+| `Shop2City.Core.Services.Products` | `MadWin.Application.Services.Products` |
+| `Shop2City.Core.Convertors` | `MadWin.Infrastructure.Convertors` |
+| `Shop2City.Core.Security` | `MadWin.Infrastructure.Helpers` |
+| `Shop2City.Core.Services.*` (بقیه) | `MadWin.Infrastructure.Repositories.Services.*` |
+| `Shop2City.WebHost.*` | `MadWin.WebHost.*` |
+| `Shop2City.Web.ViewComponents` | `MadWin.WebHost.ViewComponents` |
+| `Shop2City.Web.Areas.Admin.Controllers` | `MadWin.WebHost.Areas.Admin.Controllers` |
+| `Shop2City.Web.Areas.UserPanel.Controllers` (فقط `Controllers/OrdersController.cs`) | `MadWin.WebHost.Controllers`** |
+
+** دلیل `**`: اگر آن یکی هم به `MadWin.WebHost.Areas.UserPanel.Controllers` می‌رفت، با
+`Areas/UserPanel/Controllers/OrdersController.cs` هم‌نام و هم‌namespace می‌شد و بیلد می‌شکست.
+این فایل در پوشهٔ ریشه است و واقعاً کنترلر ریشه (بدون Area) است.
+
+### دو تلهٔ rename که دستی حل شد
+
+1. `CartItem` داخل namespace تودرتوی `...CartItems.Core.Entities` بود (باقی‌ماندهٔ یک کپی قدیمی)؛
+   تخت شد به `MadWin.Domain.Entities.CartItems` و `using`هایش اصلاح شد.
+2. `CurtainComponentDetailRepository` از ارجاع نسبی `Core.Interfaces.ICurtainComponentDetailRepository`
+   استفاده می‌کرد که پس از rename (به‌خاطر حل‌شدن نام از `MadWin.Core`) نمی‌شد؛ به نام کامل تغییر کرد.
+
+### یک باگ پنهان که همین rename لو داد
+
+`Views/_ViewImports.cshtml` و سه `_ViewImports` دیگر در Areas، تگ‌هلپرها را با نام اسمبلی قدیمی
+`Shop2City.WebHost` ثبت می‌کردند؛ حالا `MadWin.WebHost` است و تگ‌هلپرهای پروژه دوباره واقعاً resolve می‌شوند.
+
+---
+
+## ۲) ارتقای نسخه‌ها
 
 | پروژه | قبل | بعد |
 |---|---|---|
 | همهٔ پروژه‌ها | `net9.0` | `net10.0` |
-| EF Core (Application/Infra/WebHost) | 9.0.0 / 9.0.5 | **10.0.16** (یکدست) |
+| EF Core (Application/Infra/WebHost) | 9.0.0 / 9.0.5 | **10.0.16** |
 | EF Core Tools | `10.0.0-preview` | **10.0.16** |
 | Microsoft.Extensions.Configuration(.Json) | `10.0.0-preview` | **10.0.16** |
-| Serilog.AspNetCore | 9.0.0 | **10.0.0** |
-| Serilog.Sinks.File | 7.0.0 | **8.0.0** |
-| Serilog.Sinks.MSSqlServer | `8.2.1-dev-00131` | **10.0.1** |
+| Serilog.AspNetCore / Sinks.File / Sinks.MSSqlServer | 9.0.0 / 7.0.0 / 8.2.1-dev | **10.0.0 / 8.0.0 / 10.0.1** |
 | dotnet-ef (local tool) | 7.0.5 | **10.0.16** |
-| `Microsoft.AspNetCore.Mvc.Razor` 2.3.0 | در Core | **حذف شد** |
+| `Microsoft.AspNetCore.Mvc.Razor` 2.3.0 | در Core | **حذف** |
 | Newtonsoft.Json | فقط ترنزیتیو | **13.0.4 صریح** در WebHost |
 
-### نکتهٔ مهم دربارهٔ `Mvc.Razor 2.3.0`
+### نکتهٔ `Mvc.Razor 2.3.0`
 
-حذف آن آسان نبود: `Core` و `Infrastructure` واقعاً از تایپ‌های ASP.NET استفاده می‌کنند
-(`IFormFile`, `ISession`, `SelectListItem`, `PermissionCheckerAttribute`). این پکیج قدیمی
-همین تایپ‌ها را به‌صورت اتفاقی تأمین می‌کرد. موقتاً جای آن
-`<FrameworkReference Include="Microsoft.AspNetCore.App" />` گذاشته شد تا بیلد سالم باشد.
-این یک بدهی فنی ثبت‌شده است و در قدم بعدی با انتقال `ICartRepository`/`SessionExtensions`/`ViewModel`
-به لایه‌های درست، حذف می‌شود.
+حذف آن ساده نبود: `Domain` و `Infrastructure` واقعاً `IFormFile`، `ISession`، `SelectListItem` و
+`PermissionCheckerAttribute` را استفاده می‌کنند و این پکیج قدیمی همین تایپ‌ها را تأمین می‌کرد.
+موقتاً `<FrameworkReference Include="Microsoft.AspNetCore.App" />` گذاشته شد.
+این بدهی فنی با انتقال `ICartRepository`/`SessionExtensions`/ویومدل‌ها بسته می‌شود.
 
 ---
 
-## ۲) ثبت سرویس‌های مشترک
+## ۳) سرویس‌های مشترک
 
-فایل جدید: `MadWin.Infrastructure/Composition/MadWinServiceCollectionExtensions.cs`
+`MadWin.Infrastructure/Composition/MadWinServiceCollectionExtensions.cs`:
 
 ```csharp
-services.AddMadWinCore(configuration, environmentName);
+builder.Services.AddMadWinCore(builder.Configuration, builder.Environment.EnvironmentName);
 ```
 
-- همان ۴۰ رجیستری قبلی `Program.cs`، به‌علاوهٔ انتخاب connection string بر اساس محیط:
-  - `Production` → `ConnectionStrings:Production`
-  - بقیه → `ConnectionStrings:Development`
-- `SmsSettings` هم همان‌جا bind می‌شود.
-- `Program.cs` وب حالا فقط چیزهای مخصوص خودش را دارد: Session، Cookie، CORS، MVC، Serilog، `IViewRenderService`.
+- همان رجیستری‌های قبلی، به‌علاوهٔ انتخاب connection string بر اساس محیط
+  (`Production` → `Production`، بقیه → `Development`).
+- `Program.cs` وب فقط Session/Cookie/CORS/MVC/Swiftlog خودش را دارد.
 
 ### تغییر رفتارهای عمدی در Program.cs
 
-1. **لاگ دیتابیسی فقط در Production.** قبلاً هر اجرای لوکال در جدول `Logs` دیتابیس تولید می‌نوشت
-   (۲.۳ میلیون ردیف و ۳۷۹ مگابایت، بیشترش از `localhost:5218`).
-2. **`UseDeveloperExceptionPage` فقط در Development.** در Production: `UseExceptionHandler("/Home/Error")` + `UseHsts()`.
-3. بلوک دستی `builder.Configuration.SetBasePath(...)` حذف شد؛ `WebApplication.CreateBuilder` خودش
-   `appsettings.{Environment}.json` را می‌خواند.
+1. لاگ دیتابیسی فقط در Production (قبلاً هر اجرای لوکال، ۲.۳ میلیون ردیف در `Logs` تولید می‌ساخت).
+2. `UseDeveloperExceptionPage` فقط در Development؛ در Production `UseExceptionHandler("/Home/Error")` + `UseHsts()`.
+3. حذف بلوک دستی `SetBasePath`/`AddJsonFile` (خود `WebApplicationBuilder` انجام می‌دهد).
 
 ---
 
-## ۳) پروژهٔ جدید `MadWin.Api`
+## ۴) `MadWin.Api`
 
 ```
 MadWin.Api/
 ├── Program.cs                 JWT + RateLimit + OpenAPI + HealthChecks
-├── Auth/JwtOptions.cs         خواندن/اعتبارسنجی تنظیمات، کلید موقت فقط در Development
-├── Auth/TokenService.cs       ساخت توکن
-├── Contracts/                 DTOهای API (جدا از Entity و ViewModel)
+├── Auth/JwtOptions.cs         کلید موقت فقط در Development
+├── Auth/TokenService.cs
+├── Contracts/                 DTOهای API (جدا از Entity/ViewModel)
 ├── Controllers/ProductsController.cs
 ├── Controllers/AuthController.cs
-├── appsettings.json           بدون هیچ سکرتی
+├── appsettings.json           بدون سکرت
 ├── appsettings.Development.json
 ├── Properties/launchSettings.json  (پورت 5080)
 ├── MadWin.Api.http
 └── README.md
 ```
 
-- **JWT** فقط برای API؛ وب همان کوکی را نگه می‌دارد. کلید امضا در مخزن نیست:
-  `Jwt:Key` از User Secrets/متغیر محیطی؛ در Production اگر خالی باشد اپ عمداً بالا نمی‌آید.
-- **Rate limit** روی `/api/auth/login`: ۵ درخواست در دقیقه برای هر IP.
-- **CORS** فقط از `Cors:AllowedOrigins`؛ اگر خالی باشد هیچ policy اعمال نمی‌شود (برخلاف `AllowAnyOrigin` وب).
-- **Health check** با `AddDbContextCheck` روی `/health`.
-- **OpenAPI** روی `/openapi/v1.json`.
-- هیچ سکرتی در `appsettings.json` API نیست.
+JWT جدا از کوکی وب، محدودیت ۵ لاگین در دقیقه برای هر IP، CORS از تنظیمات (خالی = بدون CORS)،
+`/health` با چک دیتابیس، و `/openapi/v1.json`.
 
 ---
 
-## ۴) فایل‌های تغییریافته/جدید
+## ۵) فایل‌های کلیدی تغییریافته
 
 | فایل | تغییر |
 |---|---|
-| `MadWin.Core/MadWin.Core.csproj` | net10 + FrameworkReference، حذف Mvc.Razor |
-| `MadWin.Application/MadWin.Application.csproj` | net10 + EF 10 |
-| `MadWin.Infrastructure/MadWin.Infrastructure.csproj` | net10 + EF 10 + FrameworkReference |
-| `MadWin.WebHost/MadWin.WebHost.csproj` | net10 + پکیج‌های پایدار + Newtonsoft.Json صریح |
+| `MadWin.Domain/**` | rename از `MadWin.Core`، حذف namespaceهای `Shop2City` |
+| `MadWin.Domain/Entities/CartItems/CartItem.cs` | namespace تودرتو تخت شد |
 | `MadWin.Infrastructure/Composition/MadWinServiceCollectionExtensions.cs` | **جدید** |
-| `MadWin.WebHost/Program.cs` | بازنویسی با DI مشترک + اصلاحات بالا |
-| `MadWin.WebHost/Infrastructure/RenderViewToString.cs` | **منتقل‌شده** از Infrastructure؛ `RenderAsync` هم حالا await می‌شود |
-| `MadWin.Infrastructure/Convertors/RenderViewToString.cs` | حذف شد (کد مرده بود) |
-| `MadWin.WebHost/Areas/Admin/Views/Users/Index.cshtml` | حذف `@using Azure.Core` (خطای بیلد) |
-| `MadWin.WebHost/.config/dotnet-tools.json` | dotnet-ef 10.0.16 |
+| `MadWin.Infrastructure/Repositories/CurtainComponentDetailRepository.cs` | ارجاع نسبی `Core.` اصلاح شد |
+| `MadWin.WebHost/Program.cs` | بازنویسی با DI مشترک |
+| `MadWin.WebHost/Infrastructure/RenderViewToString.cs` | منتقل‌شده از Infrastructure + `await` واقعی |
+| `MadWin.WebHost/Views/_ViewImports.cshtml` و ۳ فایل Areas | `@addTagHelper *, MadWin.WebHost` |
+| `MadWin.WebHost/Areas/Admin/Views/Users/Index.cshtml` | حذف `@using Azure.Core` |
 | `MadWin.Api/**` | **جدید** |
-| `MadWin.sln` | افزودن `MadWin.Api` |
+| `MadWin.sln` | `MadWin.Domain` + `MadWin.Api` |
 
 ---
 
-## ۵) کارهایی که قبل از دیپلوی باید انجام شود
+## ۶) قبل از دیپلوی
 
-1. **ASP.NET Core 10 Hosting Bundle** روی سرور نصب شود (وگرنه اپ بالا نمی‌آید).
-2. مقدار `ASPNETCORE_ENVIRONMENT` سرور را چک کن. اگر `Production` است، حالا از
-   `ConnectionStrings__Production` استفاده می‌شود؛ اگر نام دیگری است، همان `Development` قبلی.
-3. **اسکیما**: `Orders.DisCountId` / `Discounts.DisCountCode` هنوز با مدل (`DiscountId`/`DiscountCode`)
-   نمی‌خواند. EF Core 10 هم همان خطای ستون را می‌دهد؛ قبل از هر دیپلوی یک migration/اسکریپت هم‌سطح‌سازی لازم است.
-4. سکرت‌های `MadWin.WebHost/appsettings.json` (رمز SQL، کلید قاصدک، SecretKey ری‌کپچا) هنوز سر جایشان هستند؛
-   این ارتقا آن‌ها را پاک نکرد — باید rotate و به متغیر محیطی منتقل شوند.
-5. `Jwt__Key` روی سرور ست شود (حداقل ۶۴ کاراکتر تصادفی).
+1. **ASP.NET Core 10 Hosting Bundle** روی سرور.
+2. `ASPNETCORE_ENVIRONMENT` سرور را چک کن؛ برای `Production` متغیر `ConnectionStrings__Production` لازم است.
+3. اسکیما: `Orders.DisCountId` / `Discounts.DisCountCode` هنوز با مدل (`DiscountId`/`DiscountCode`) نمی‌خواند؛
+   قبل از دیپلوی migration/اسکریپت هم‌سطح‌سازی.
+4. سکرت‌های `MadWin.WebHost/appsettings.json` (رمز SQL، کلید قاصدک، SecretKey ری‌کپچا) هنوز آنجا هستند — rotate و به متغیر محیطی.
+5. `Jwt__Key` روی سرور (۶۴+ کاراکتر تصادفی).
 
-## ۶) قدم بعدی پیشنهادی
+## ۷) قدم بعدی
 
-انتقال وابستگی‌های ASP.NET از Core/Application (کارت سبد، Session، `IFormFile`, `SelectListItem`) و
-حذف `FrameworkReference`های موقت — همین کار هم لایه‌ها را درست می‌کند هم یکی از بدهی‌های ارتقا را می‌بندد.
+انتقال وابستگی‌های ASP.NET از `Domain`/`Application` (Session، `IFormFile`، `SelectListItem`) و سپس
+حذف `FrameworkReference`های موقت — بدهی باقی‌ماندهٔ ارتقا از همین‌جا بسته می‌شود.

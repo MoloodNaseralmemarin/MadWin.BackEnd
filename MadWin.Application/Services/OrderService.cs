@@ -1,11 +1,11 @@
-﻿using MadWin.Core.DTOs.Calculations;
-using MadWin.Core.DTOs.Orders;
-using MadWin.Core.Entities.Common;
-using MadWin.Core.Entities.CurtainComponents;
-using MadWin.Core.Entities.Factors;
-using MadWin.Core.Entities.Orders;
-using MadWin.Core.Entities.Users;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.Calculations;
+using MadWin.Domain.DTOs.Orders;
+using MadWin.Domain.Entities.Common;
+using MadWin.Domain.Entities.CurtainComponents;
+using MadWin.Domain.Entities.Factors;
+using MadWin.Domain.Entities.Orders;
+using MadWin.Domain.Entities.Users;
+using MadWin.Domain.Interfaces;
 using Microsoft.Extensions.Logging;
 
 namespace MadWin.Application.Services

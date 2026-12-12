@@ -1,5 +1,5 @@
-﻿using MadWin.Core.Entities.Users;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.Entities.Users;
+using MadWin.Domain.Interfaces;
 using MadWin.Infrastructure.Context;
 
 namespace MadWin.Infrastructure.Repositories

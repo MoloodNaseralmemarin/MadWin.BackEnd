@@ -1,6 +1,6 @@
-﻿using MadWin.Core.DTOs.Account;
-using MadWin.Core.Interfaces;
-using Shop2City.Core.Generator;
+﻿using MadWin.Domain.DTOs.Account;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Generator;
 
 
 namespace MadWin.Application.Services

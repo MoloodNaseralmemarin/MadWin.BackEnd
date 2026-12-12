@@ -1,6 +1,6 @@
-﻿using MadWin.Core.DTOs.Properties;
+﻿using MadWin.Domain.DTOs.Properties;
 
-namespace Shop2City.Core.Services.Properties
+namespace MadWin.Infrastructure.Repositories.Services.Properties
 {
    public interface IPropertyService
     {

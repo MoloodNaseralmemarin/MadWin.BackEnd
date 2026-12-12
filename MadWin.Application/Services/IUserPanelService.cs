@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using MadWin.Core.DTOs.Account;
+using MadWin.Domain.DTOs.Account;
 
 namespace MadWin.Application.Services
 {

@@ -1,8 +1,8 @@
 ﻿using MadWin.Application.Services;
-using MadWin.Core.DTOs.Orders;
+using MadWin.Domain.DTOs.Orders;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Shop2City.Web.Areas.Admin.Controllers
+namespace MadWin.WebHost.Areas.Admin.Controllers
 {
     [Area("Admin")]
     public class OrdersController : Controller

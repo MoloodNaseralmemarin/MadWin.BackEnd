@@ -1,10 +1,10 @@
 ﻿using MadWin.Application.Services;
-using MadWin.Core.DTOs.FilterParameters;
-using MadWin.Core.DTOs.Orders;
+using MadWin.Domain.DTOs.FilterParameters;
+using MadWin.Domain.DTOs.Orders;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Shop2City.WebHost.Areas.Admin.Controllers
+namespace MadWin.WebHost.Areas.Admin.Controllers
 {
     [Authorize]
     [Area("Admin")]

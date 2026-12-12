@@ -1,18 +1,18 @@
 ﻿using MadWin.Application.DTOs.Account;
 using MadWin.Application.Services;
-using MadWin.Core.Common;
-using MadWin.Core.Entities.Users;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.Common;
+using MadWin.Domain.Entities.Users;
+using MadWin.Domain.Interfaces;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
-using Shop2City.Core.Services.Permissions;
-using Shop2City.WebHost.ViewModels.Account;
+using MadWin.Infrastructure.Repositories.Services.Permissions;
+using MadWin.WebHost.ViewModels.Account;
 using System.Security.Claims;
 using System.Xml;
 
 
-namespace Shop2City.WebHost.Controllers
+namespace MadWin.WebHost.Controllers
 {
     public class AccountController : Controller
     {

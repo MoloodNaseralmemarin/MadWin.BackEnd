@@ -15,7 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MadWin.Application\MadWin.Application.csproj" />
-    <ProjectReference Include="..\MadWin.Core\MadWin.Core.csproj" />
+    <ProjectReference Include="..\MadWin.Domain\MadWin.Domain.csproj" />
     <ProjectReference Include="..\MadWin.Infrastructure\MadWin.Infrastructure.csproj" />
   </ItemGroup>
 

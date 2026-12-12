@@ -1,5 +1,5 @@
-﻿using MadWin.Core.DTOs.ProductGroups;
-using MadWin.Core.Entities.Products;
+﻿using MadWin.Domain.DTOs.ProductGroups;
+using MadWin.Domain.Entities.Products;
 
 namespace MadWin.Application.Services
 {

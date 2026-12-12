@@ -1,14 +1,14 @@
 ﻿using MadWin.Application.Services;
-using MadWin.Core.Entities.CommissionRates;
-using MadWin.Core.Entities.CurtainComponents;
+using MadWin.Domain.Entities.CommissionRates;
+using MadWin.Domain.Entities.CurtainComponents;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Shop2City.WebHost.ViewModels.CommissionRates;
-using Shop2City.WebHost.ViewModels.CurtainComponents;
+using MadWin.WebHost.ViewModels.CommissionRates;
+using MadWin.WebHost.ViewModels.CurtainComponents;
 using System.Threading.Tasks;
 
-namespace Shop2City.WebHost.Areas.Admin.Controllers
+namespace MadWin.WebHost.Areas.Admin.Controllers
 {
     [Authorize]
     [Area("Admin")]

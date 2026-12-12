@@ -2,10 +2,10 @@
 using MadWin.Application.Services;
 using MadWin.Infrastructure.Context;
 using Microsoft.AspNetCore.Mvc;
-using Shop2City.Core.Services.Products;
-using Shop2City.WebHost.ViewModels.Cart;
+using MadWin.Application.Services.Products;
+using MadWin.WebHost.ViewModels.Cart;
 
-namespace Shop2City.WebHost.Controllers
+namespace MadWin.WebHost.Controllers
 {
     public class CartController : Controller
     {

@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 
-namespace Shop2City.Core.Convertors
+namespace MadWin.Infrastructure.Convertors
 {
     public static class StringExtensions
     {

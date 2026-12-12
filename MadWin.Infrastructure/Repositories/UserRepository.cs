@@ -1,9 +1,9 @@
-﻿using MadWin.Core.DTOs.Users;
-using MadWin.Core.Entities.SentMessages;
-using MadWin.Core.Entities.Users;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Lookups.Account;
-using MadWin.Core.Lookups.CommissionRates;
+﻿using MadWin.Domain.DTOs.Users;
+using MadWin.Domain.Entities.SentMessages;
+using MadWin.Domain.Entities.Users;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Lookups.Account;
+using MadWin.Domain.Lookups.CommissionRates;
 using MadWin.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 using System;

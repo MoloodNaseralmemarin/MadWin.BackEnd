@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Shop2City.WebHost.ViewModels.Cart;
+using MadWin.WebHost.ViewModels.Cart;
 
-namespace Shop2City.WebHost.ViewComponents
+namespace MadWin.WebHost.ViewComponents
 {
     public class CartBadgeComponent : ViewComponent
     {

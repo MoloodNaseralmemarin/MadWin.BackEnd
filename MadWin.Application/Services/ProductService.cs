@@ -1,9 +1,9 @@
-﻿using MadWin.Core.DTOs.Products;
-using MadWin.Core.Entities.Products;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.Products;
+using MadWin.Domain.Entities.Products;
+using MadWin.Domain.Interfaces;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace Shop2City.Core.Services.Products
+namespace MadWin.Application.Services.Products
 {
     public class ProductService : IProductService
     {

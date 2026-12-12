@@ -1,8 +1,8 @@
 ﻿
-using MadWin.Core.Entities.Advices;
-using MadWin.Core.Entities.Transactions;
+using MadWin.Domain.Entities.Advices;
+using MadWin.Domain.Entities.Transactions;
 
-namespace Shop2City.Core.Services.Transactions
+namespace MadWin.Infrastructure.Repositories.Services.Transactions
 {
     public interface ITransactionService
     {

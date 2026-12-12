@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using Shop2City.Core.DTOs.ProductPropertise;
+using MadWin.Domain.DTOs.ProductPropertise;
 
-namespace Shop2City.Core.Services.ProductProperties
+namespace MadWin.Infrastructure.Repositories.Services.ProductProperties
 {
     public interface IProductPropertyService
     {

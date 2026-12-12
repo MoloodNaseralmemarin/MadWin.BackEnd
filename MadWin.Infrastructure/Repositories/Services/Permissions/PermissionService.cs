@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using MadWin.Infrastructure.Context;
-using MadWin.Core.Entities.Permissions;
-using MadWin.Core.Entities.Users;
+using MadWin.Domain.Entities.Permissions;
+using MadWin.Domain.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
-namespace Shop2City.Core.Services.Permissions
+namespace MadWin.Infrastructure.Repositories.Services.Permissions
 {
     public class PermissionService : IPermissionService
     {

@@ -1,5 +1,5 @@
-﻿using MadWin.Core.Entities.CurtainComponents;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.Entities.CurtainComponents;
+using MadWin.Domain.Interfaces;
 using MadWin.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 using System;

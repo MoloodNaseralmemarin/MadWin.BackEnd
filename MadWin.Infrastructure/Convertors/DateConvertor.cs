@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Globalization;
 
-namespace Shop2City.Core.Convertors
+namespace MadWin.Infrastructure.Convertors
 {
     public static class DateConvertor
     {

@@ -1,9 +1,9 @@
 ﻿using MadWin.Application.DTOs.Discounts;
-using MadWin.Core.DTOs.DisCounts;
-using MadWin.Core.DTOs.Orders;
-using MadWin.Core.Entities.Discounts;
-using MadWin.Core.Entities.Users;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.DTOs.DisCounts;
+using MadWin.Domain.DTOs.Orders;
+using MadWin.Domain.Entities.Discounts;
+using MadWin.Domain.Entities.Users;
+using MadWin.Domain.Interfaces;
 
 namespace MadWin.Application.Services
 {

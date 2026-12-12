@@ -25,7 +25,7 @@ namespace MadWin.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("MadWin.Core.Entities.Advices.AdviceModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Advices.AdviceModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -63,7 +63,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Advices");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Calculations.CalculationModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Calculations.CalculationModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -96,7 +96,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Calculations");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.DisCounts.DisCount", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.DisCounts.DisCount", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -141,7 +141,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("DisCounts");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Ordering.WageModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Ordering.WageModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -170,7 +170,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Wages");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.CalculationDetailModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.CalculationDetailModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -212,7 +212,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("CalculationDetails");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.Factor", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.Factor", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -250,7 +250,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Factors", "Factors");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.FactorDetail", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.FactorDetail", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -279,7 +279,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("FactorDetails", "Factors");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.OrderDetailModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.OrderDetailModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -316,7 +316,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("OrderDetails");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.OrderModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.OrderModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -386,7 +386,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.TypePost", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.TypePost", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -419,7 +419,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("TypePosts");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Permissions.Permission", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Permissions.Permission", b =>
                 {
                     b.Property<int>("permissionId")
                         .ValueGeneratedOnAdd()
@@ -442,7 +442,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Permissions");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Permissions.RolePermission", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Permissions.RolePermission", b =>
                 {
                     b.Property<int>("rolePermissionId")
                         .ValueGeneratedOnAdd()
@@ -465,7 +465,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("RolePermissions");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.CategorySelectedCalculationModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.CategorySelectedCalculationModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -502,7 +502,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("CategorySelectedCalculations");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.Product", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -566,7 +566,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Products", "Production");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.ProductGallery", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.ProductGallery", b =>
                 {
                     b.Property<int>("ProductGalleryId")
                         .ValueGeneratedOnAdd()
@@ -599,7 +599,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("ProductGalleries", "Production");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.ProductGroup", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.ProductGroup", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -643,7 +643,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("ProductGroups");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.UserProduct", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.UserProduct", b =>
                 {
                     b.Property<int>("userProductId")
                         .ValueGeneratedOnAdd()
@@ -666,7 +666,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("UserProducts");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.ProductProperty", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.ProductProperty", b =>
                 {
                     b.Property<int>("PropertyProductId")
                         .ValueGeneratedOnAdd()
@@ -692,7 +692,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("ProductProperties");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.Property", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.Property", b =>
                 {
                     b.Property<int>("propertyId")
                         .ValueGeneratedOnAdd()
@@ -714,7 +714,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Properties");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.PropertyTechnical", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.PropertyTechnical", b =>
                 {
                     b.Property<int>("propertyTechnicalId")
                         .ValueGeneratedOnAdd()
@@ -731,7 +731,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("propertyTechnicals");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.PropertyTechnicalProduct", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.PropertyTechnicalProduct", b =>
                 {
                     b.Property<int>("propertyTechnicalProductId")
                         .ValueGeneratedOnAdd()
@@ -758,7 +758,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("PropertyTechnicalProducts");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.PropertyTitle", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.PropertyTitle", b =>
                 {
                     b.Property<int>("PropertyTitleId")
                         .ValueGeneratedOnAdd()
@@ -775,7 +775,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("PropertyTitles");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.SentMessages.Sms", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.SentMessages.Sms", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -830,7 +830,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("SentMessages");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Settings.Setting", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Settings.Setting", b =>
                 {
                     b.Property<int>("settingId")
                         .ValueGeneratedOnAdd()
@@ -898,7 +898,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Setting");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.ShoppingCartItems.ShoppingCartItem", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.ShoppingCartItems.ShoppingCartItem", b =>
                 {
                     b.Property<int>("ShoppingCartItemId")
                         .ValueGeneratedOnAdd()
@@ -936,7 +936,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("ShoppingCartItems");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.ShoppingCarts.Category", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.ShoppingCarts.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -959,7 +959,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.ShoppingCarts.Item", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.ShoppingCarts.Item", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -983,7 +983,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Items");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.ShoppingCarts.ShoppingCart", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.ShoppingCarts.ShoppingCart", b =>
                 {
                     b.Property<int>("shoppingCartId")
                         .ValueGeneratedOnAdd()
@@ -1018,7 +1018,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("ShoppingCarts");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Slideshows.SlideShow", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Slideshows.SlideShow", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1076,7 +1076,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("SlideShows");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Transactions.TransactionModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Transactions.TransactionModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1149,7 +1149,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Transactions");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.LoginHistory", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.LoginHistory", b =>
                 {
                     b.Property<int>("LoginHistoryId")
                         .ValueGeneratedOnAdd()
@@ -1175,7 +1175,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("LoginHistories");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.Role", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.Role", b =>
                 {
                     b.Property<int>("roleId")
                         .ValueGeneratedOnAdd()
@@ -1195,7 +1195,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Roles");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.User", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1248,7 +1248,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.UserDiscountCode", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.UserDiscountCode", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1294,7 +1294,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("UserDiscountCodes");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.UserLevel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.UserLevel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1327,7 +1327,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("UserLevels");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.UserRole", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.UserRole", b =>
                 {
                     b.Property<int>("userRoleId")
                         .ValueGeneratedOnAdd()
@@ -1350,15 +1350,15 @@ namespace MadWin.Infrastructure.Migrations
                     b.ToTable("UserRoles");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.CalculationDetailModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.CalculationDetailModel", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Orders.OrderModel", "Order")
+                    b.HasOne("MadWin.Domain.Entities.Orders.OrderModel", "Order")
                         .WithMany()
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Products.CategorySelectedCalculationModel", "ProductSelectedCalculation")
+                    b.HasOne("MadWin.Domain.Entities.Products.CategorySelectedCalculationModel", "ProductSelectedCalculation")
                         .WithMany()
                         .HasForeignKey("ProductSelectedCalculationId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1369,15 +1369,15 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("ProductSelectedCalculation");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.Factor", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.Factor", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Orders.TypePost", "TypePost")
+                    b.HasOne("MadWin.Domain.Entities.Orders.TypePost", "TypePost")
                         .WithMany("Factors")
                         .HasForeignKey("TypePostId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Users.User", "User")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "User")
                         .WithMany("Factors")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1388,15 +1388,15 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.FactorDetail", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.FactorDetail", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Orders.Factor", "Factor")
+                    b.HasOne("MadWin.Domain.Entities.Orders.Factor", "Factor")
                         .WithMany("FactorDetails")
                         .HasForeignKey("FactorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Products.Product", "Product")
+                    b.HasOne("MadWin.Domain.Entities.Products.Product", "Product")
                         .WithMany("FactorDetails")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1407,9 +1407,9 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.OrderDetailModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.OrderDetailModel", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Orders.OrderModel", "Order")
+                    b.HasOne("MadWin.Domain.Entities.Orders.OrderModel", "Order")
                         .WithMany("OrderDetails")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1418,27 +1418,27 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.OrderModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.OrderModel", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.ProductGroup", "OrderCategory")
+                    b.HasOne("MadWin.Domain.Entities.Products.ProductGroup", "OrderCategory")
                         .WithMany("OrderCategory")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Products.ProductGroup", "OrderSubCategory")
+                    b.HasOne("MadWin.Domain.Entities.Products.ProductGroup", "OrderSubCategory")
                         .WithMany("OrderSubCategory")
                         .HasForeignKey("SubCategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Orders.TypePost", "TypePost")
+                    b.HasOne("MadWin.Domain.Entities.Orders.TypePost", "TypePost")
                         .WithMany("Orders")
                         .HasForeignKey("TypePostId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Users.User", "User")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "User")
                         .WithMany("OrderModels")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1453,22 +1453,22 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Permissions.Permission", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Permissions.Permission", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Permissions.Permission", null)
+                    b.HasOne("MadWin.Domain.Entities.Permissions.Permission", null)
                         .WithMany("permissions")
                         .HasForeignKey("parentId");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Permissions.RolePermission", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Permissions.RolePermission", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Permissions.Permission", "permission")
+                    b.HasOne("MadWin.Domain.Entities.Permissions.Permission", "permission")
                         .WithMany("rolePermissions")
                         .HasForeignKey("permissionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Users.Role", "role")
+                    b.HasOne("MadWin.Domain.Entities.Users.Role", "role")
                         .WithMany()
                         .HasForeignKey("roleId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1479,9 +1479,9 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("role");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.CategorySelectedCalculationModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.CategorySelectedCalculationModel", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Calculations.CalculationModel", "Calculation")
+                    b.HasOne("MadWin.Domain.Entities.Calculations.CalculationModel", "Calculation")
                         .WithMany("ProductSelectedCalculationModels")
                         .HasForeignKey("CalculationId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1490,23 +1490,23 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("Calculation");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.Product", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.Product", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.ProductGroup", "Category")
+                    b.HasOne("MadWin.Domain.Entities.Products.ProductGroup", "Category")
                         .WithMany("Category")
                         .HasForeignKey("CategoryId");
 
-                    b.HasOne("MadWin.Core.Entities.Products.ProductGroup", "ProductGroup")
+                    b.HasOne("MadWin.Domain.Entities.Products.ProductGroup", "ProductGroup")
                         .WithMany("Products")
                         .HasForeignKey("ProductGroupId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Products.ProductGroup", "SubCategory")
+                    b.HasOne("MadWin.Domain.Entities.Products.ProductGroup", "SubCategory")
                         .WithMany("SubCategory")
                         .HasForeignKey("SubCategoryId");
 
-                    b.HasOne("MadWin.Core.Entities.Users.User", "User")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "User")
                         .WithMany("Products")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1521,9 +1521,9 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.ProductGallery", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.ProductGallery", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.Product", "Product")
+                    b.HasOne("MadWin.Domain.Entities.Products.Product", "Product")
                         .WithMany("ProductGalleries")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1532,22 +1532,22 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.ProductGroup", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.ProductGroup", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.ProductGroup", null)
+                    b.HasOne("MadWin.Domain.Entities.Products.ProductGroup", null)
                         .WithMany("ProductGroups")
                         .HasForeignKey("parentId");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.UserProduct", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.UserProduct", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.Product", "Product")
+                    b.HasOne("MadWin.Domain.Entities.Products.Product", "Product")
                         .WithMany()
                         .HasForeignKey("productId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Users.User", "User")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "User")
                         .WithMany()
                         .HasForeignKey("userId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1558,15 +1558,15 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.ProductProperty", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.ProductProperty", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.Product", "Product")
+                    b.HasOne("MadWin.Domain.Entities.Products.Product", "Product")
                         .WithMany("ProductProperties")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Properties.Property", "Property")
+                    b.HasOne("MadWin.Domain.Entities.Properties.Property", "Property")
                         .WithMany("ProductProperties")
                         .HasForeignKey("PropertyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1577,9 +1577,9 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("Property");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.Property", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.Property", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Properties.PropertyTitle", "PropertyTitle")
+                    b.HasOne("MadWin.Domain.Entities.Properties.PropertyTitle", "PropertyTitle")
                         .WithMany("Properties")
                         .HasForeignKey("PropertyTitleId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1588,15 +1588,15 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("PropertyTitle");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.PropertyTechnicalProduct", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.PropertyTechnicalProduct", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.Product", "Product")
+                    b.HasOne("MadWin.Domain.Entities.Products.Product", "Product")
                         .WithMany("PropertyTechnicalProducts")
                         .HasForeignKey("productId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Properties.PropertyTechnical", "PropertyTechnical")
+                    b.HasOne("MadWin.Domain.Entities.Properties.PropertyTechnical", "PropertyTechnical")
                         .WithMany("PropertyTechnicalProducts")
                         .HasForeignKey("propertyTechnicalId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1607,15 +1607,15 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("PropertyTechnical");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.ShoppingCartItems.ShoppingCartItem", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.ShoppingCartItems.ShoppingCartItem", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.Product", "Product")
+                    b.HasOne("MadWin.Domain.Entities.Products.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Users.User", "User")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1626,9 +1626,9 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.ShoppingCarts.Item", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.ShoppingCarts.Item", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.Product", "product")
+                    b.HasOne("MadWin.Domain.Entities.Products.Product", "product")
                         .WithMany()
                         .HasForeignKey("productId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1637,15 +1637,15 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("product");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.ShoppingCarts.ShoppingCart", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.ShoppingCarts.ShoppingCart", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Products.Product", "Product")
+                    b.HasOne("MadWin.Domain.Entities.Products.Product", "Product")
                         .WithMany("ShoppingCart")
                         .HasForeignKey("productId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Users.User", "User")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "User")
                         .WithMany("ShoppingCart")
                         .HasForeignKey("userId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1656,9 +1656,9 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.LoginHistory", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.LoginHistory", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Users.User", "User")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "User")
                         .WithMany("LoginHistories")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1667,23 +1667,23 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.UserDiscountCode", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.UserDiscountCode", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.DisCounts.DisCount", "DisCount")
+                    b.HasOne("MadWin.Domain.Entities.DisCounts.DisCount", "DisCount")
                         .WithMany("UserDiscountCodes")
                         .HasForeignKey("DisCountId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Orders.Factor", "Factor")
+                    b.HasOne("MadWin.Domain.Entities.Orders.Factor", "Factor")
                         .WithMany("UserDiscountCodes")
                         .HasForeignKey("FactorId");
 
-                    b.HasOne("MadWin.Core.Entities.Orders.OrderModel", "Order")
+                    b.HasOne("MadWin.Domain.Entities.Orders.OrderModel", "Order")
                         .WithMany("UserDiscountCodes")
                         .HasForeignKey("OrderId");
 
-                    b.HasOne("MadWin.Core.Entities.Users.User", "User")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1698,15 +1698,15 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.UserRole", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.UserRole", b =>
                 {
-                    b.HasOne("MadWin.Core.Entities.Users.Role", "role")
+                    b.HasOne("MadWin.Domain.Entities.Users.Role", "role")
                         .WithMany("userRoles")
                         .HasForeignKey("roleId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MadWin.Core.Entities.Users.User", "user")
+                    b.HasOne("MadWin.Domain.Entities.Users.User", "user")
                         .WithMany("UserRoles")
                         .HasForeignKey("userId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1717,45 +1717,45 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("user");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Calculations.CalculationModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Calculations.CalculationModel", b =>
                 {
                     b.Navigation("ProductSelectedCalculationModels");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.DisCounts.DisCount", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.DisCounts.DisCount", b =>
                 {
                     b.Navigation("UserDiscountCodes");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.Factor", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.Factor", b =>
                 {
                     b.Navigation("FactorDetails");
 
                     b.Navigation("UserDiscountCodes");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.OrderModel", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.OrderModel", b =>
                 {
                     b.Navigation("OrderDetails");
 
                     b.Navigation("UserDiscountCodes");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Orders.TypePost", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Orders.TypePost", b =>
                 {
                     b.Navigation("Factors");
 
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Permissions.Permission", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Permissions.Permission", b =>
                 {
                     b.Navigation("permissions");
 
                     b.Navigation("rolePermissions");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.Product", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.Product", b =>
                 {
                     b.Navigation("FactorDetails");
 
@@ -1768,7 +1768,7 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("ShoppingCart");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Products.ProductGroup", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Products.ProductGroup", b =>
                 {
                     b.Navigation("Category");
 
@@ -1783,27 +1783,27 @@ namespace MadWin.Infrastructure.Migrations
                     b.Navigation("SubCategory");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.Property", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.Property", b =>
                 {
                     b.Navigation("ProductProperties");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.PropertyTechnical", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.PropertyTechnical", b =>
                 {
                     b.Navigation("PropertyTechnicalProducts");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Properties.PropertyTitle", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Properties.PropertyTitle", b =>
                 {
                     b.Navigation("Properties");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.Role", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.Role", b =>
                 {
                     b.Navigation("userRoles");
                 });
 
-            modelBuilder.Entity("MadWin.Core.Entities.Users.User", b =>
+            modelBuilder.Entity("MadWin.Domain.Entities.Users.User", b =>
                 {
                     b.Navigation("Factors");
 

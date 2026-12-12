@@ -1,9 +1,9 @@
 ﻿
 
 using MadWin.Infrastructure.Context;
-using MadWin.Core.Entities.Users;
+using MadWin.Domain.Entities.Users;
 
-namespace Shop2City.Core.Services.UserRoles
+namespace MadWin.Infrastructure.Repositories.Services.UserRoles
 {
     public class UseRoleService : IUseRoleService
     {

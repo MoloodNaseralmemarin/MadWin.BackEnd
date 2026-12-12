@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using MadWin.Core.Entities.Users;
+using MadWin.Domain.Entities.Users;
 
-namespace Shop2City.Core.Services.UserRoles
+namespace MadWin.Infrastructure.Repositories.Services.UserRoles
 {
      public interface IUseRoleService
     {

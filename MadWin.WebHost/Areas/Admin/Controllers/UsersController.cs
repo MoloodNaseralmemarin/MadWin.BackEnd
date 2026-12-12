@@ -1,12 +1,12 @@
 ﻿using MadWin.Application.Services;
-using MadWin.Core.Common;
-using MadWin.Core.DTOs.Users;
-using MadWin.Core.Entities.Users;
+using MadWin.Domain.Common;
+using MadWin.Domain.DTOs.Users;
+using MadWin.Domain.Entities.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Shop2City.WebHost.ViewModels.Account;
+using MadWin.WebHost.ViewModels.Account;
 
-namespace Shop2City.WebHost.Areas.Admin.Controllers
+namespace MadWin.WebHost.Areas.Admin.Controllers
 {
     [Authorize]
     [Area("Admin")]

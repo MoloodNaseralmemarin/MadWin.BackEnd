@@ -1,5 +1,5 @@
 ﻿using MadWin.Application.DTOs.Cart;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 

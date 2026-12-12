@@ -1,8 +1,8 @@
 ﻿using MadWin.Application.Services;
-using MadWin.Core.DTOs.Orders;
+using MadWin.Domain.DTOs.Orders;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Shop2City.WebHost.ViewComponents
+namespace MadWin.WebHost.ViewComponents
     {
         public class OrderSummaryComponent : ViewComponent
         {

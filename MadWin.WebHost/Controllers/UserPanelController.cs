@@ -1,11 +1,11 @@
 ﻿using MadWin.Application.Services;
-using MadWin.Core.Common;
-using MadWin.Core.DTOs.Account;
+using MadWin.Domain.Common;
+using MadWin.Domain.DTOs.Account;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Shop2City.WebHost.Controllers
+namespace MadWin.WebHost.Controllers
 {
     public class UserPanelController : Controller
     {

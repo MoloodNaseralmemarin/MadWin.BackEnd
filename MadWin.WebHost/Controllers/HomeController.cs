@@ -1,9 +1,9 @@
 ﻿using MadWin.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Shop2City.Core.Services.Products;
+using MadWin.Application.Services.Products;
 
-namespace Shop2City.WebHost.Controllers
+namespace MadWin.WebHost.Controllers
 {
     public class HomeController : Controller
     {

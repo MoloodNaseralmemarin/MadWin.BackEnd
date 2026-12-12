@@ -1,7 +1,7 @@
-﻿using MadWin.Core.DTOs.Orders;
-using MadWin.Core.Entities.CommissionRates;
-using MadWin.Core.Entities.Orders;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.Orders;
+using MadWin.Domain.Entities.CommissionRates;
+using MadWin.Domain.Entities.Orders;
+using MadWin.Domain.Interfaces;
 using MadWin.Infrastructure.Context;
 using System;
 using System.Collections.Generic;

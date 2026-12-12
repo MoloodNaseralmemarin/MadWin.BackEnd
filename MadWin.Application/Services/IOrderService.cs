@@ -1,8 +1,8 @@
-﻿using MadWin.Core.DTOs.Calculations;
-using MadWin.Core.DTOs.Orders;
-using MadWin.Core.Entities.CurtainComponents;
-using MadWin.Core.Entities.Orders;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.Calculations;
+using MadWin.Domain.DTOs.Orders;
+using MadWin.Domain.Entities.CurtainComponents;
+using MadWin.Domain.Entities.Orders;
+using MadWin.Domain.Interfaces;
 using System.Threading.Tasks;
 
 

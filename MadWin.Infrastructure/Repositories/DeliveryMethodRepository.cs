@@ -1,8 +1,8 @@
-﻿using MadWin.Core.Entities.CommissionRates;
-using MadWin.Core.Entities.DeliveryMethods;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Lookups.CommissionRates;
-using MadWin.Core.Lookups.DeliveryMethods;
+﻿using MadWin.Domain.Entities.CommissionRates;
+using MadWin.Domain.Entities.DeliveryMethods;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Lookups.CommissionRates;
+using MadWin.Domain.Lookups.DeliveryMethods;
 using MadWin.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 

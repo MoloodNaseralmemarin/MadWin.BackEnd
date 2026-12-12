@@ -1,5 +1,5 @@
-﻿using MadWin.Core.DTOs.Fators;
-using MadWin.Core.Entities.Factors;
+﻿using MadWin.Domain.DTOs.Fators;
+using MadWin.Domain.Entities.Factors;
 
 namespace MadWin.Application.Services
 {

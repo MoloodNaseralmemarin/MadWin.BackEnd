@@ -1,9 +1,9 @@
 ﻿using MadWin.Application.DTOs.Account;
-using MadWin.Core.DTOs.Users;
-using MadWin.Core.Entities.Users;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.DTOs.Users;
+using MadWin.Domain.Entities.Users;
+using MadWin.Domain.Interfaces;
 using Microsoft.Extensions.Logging;
-using Shop2City.Core.Generator;
+using MadWin.Domain.Generator;
 using System.Reflection;
 
 namespace MadWin.Application.Services

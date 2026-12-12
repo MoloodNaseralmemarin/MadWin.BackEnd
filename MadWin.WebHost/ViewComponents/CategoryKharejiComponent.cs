@@ -1,9 +1,9 @@
 ﻿using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Shop2City.Core.Services.Products;
+using MadWin.Application.Services.Products;
 
-namespace Shop2City.Web.ViewComponents
+namespace MadWin.WebHost.ViewComponents
 {
     public class CategoryKharejiComponent : ViewComponent
     {

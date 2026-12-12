@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MadWin.Core\MadWin.Core.csproj" />
+    <ProjectReference Include="..\MadWin.Domain\MadWin.Domain.csproj" />
   </ItemGroup>
 
 </Project>

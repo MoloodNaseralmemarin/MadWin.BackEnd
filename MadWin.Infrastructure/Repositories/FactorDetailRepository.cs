@@ -1,7 +1,7 @@
-﻿using MadWin.Core.DTOs.Fators;
-using MadWin.Core.DTOs.FilterParameters;
-using MadWin.Core.Entities.Factors;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.Fators;
+using MadWin.Domain.DTOs.FilterParameters;
+using MadWin.Domain.Entities.Factors;
+using MadWin.Domain.Interfaces;
 using MadWin.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Shop2City.Core.DTOs.PropertyTechnicals;
+using MadWin.Domain.DTOs.PropertyTechnicals;
 
-namespace Shop2City.Core.Services.PropertyTechnicals
+namespace MadWin.Infrastructure.Repositories.Services.PropertyTechnicals
 {
     public interface IPropertyTechnicalService
     {

@@ -1,6 +1,6 @@
 ﻿
-using MadWin.Core.Entities.Common;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.Entities.Common;
+using MadWin.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 

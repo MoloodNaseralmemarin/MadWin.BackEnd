@@ -1,21 +1,21 @@
 using MadWin.Application.Repositories;
 using MadWin.Application.Services;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Settings;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Settings;
 using MadWin.Infrastructure.Context;
 using MadWin.Infrastructure.Repositories;
 using MadWin.Infrastructure.Repositories.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Shop2City.Core.Services.Permissions;
-using Shop2City.Core.Services.ProductImages;
-using Shop2City.Core.Services.Products;
-using Shop2City.Core.Services.Properties;
-using Shop2City.Core.Services.PropertyTechnicalProducts;
-using Shop2City.Core.Services.PropertyTechnicals;
-using Shop2City.Core.Services.PropertyTitles;
-using Shop2City.Core.Services.Transactions;
+using MadWin.Infrastructure.Repositories.Services.Permissions;
+using MadWin.Infrastructure.Repositories.Services.ProductImages;
+using MadWin.Application.Services.Products;
+using MadWin.Infrastructure.Repositories.Services.Properties;
+using MadWin.Infrastructure.Repositories.Services.PropertyTechnicalProducts;
+using MadWin.Infrastructure.Repositories.Services.PropertyTechnicals;
+using MadWin.Infrastructure.Repositories.Services.PropertyTitles;
+using MadWin.Infrastructure.Repositories.Services.Transactions;
 
 namespace MadWin.Infrastructure.Composition;
 

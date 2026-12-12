@@ -1,8 +1,8 @@
-﻿using MadWin.Core.Common;
+﻿using MadWin.Domain.Common;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 
-namespace Shop2City.WebHost.ViewModels.Orders
+namespace MadWin.WebHost.ViewModels.Orders
 {
     public class OrderViewModel
     {

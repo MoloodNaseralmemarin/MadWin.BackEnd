@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Shop2City.WebHost.Areas.Admin.Controllers
+namespace MadWin.WebHost.Areas.Admin.Controllers
 {
     public class SendSmsController : Controller
     {

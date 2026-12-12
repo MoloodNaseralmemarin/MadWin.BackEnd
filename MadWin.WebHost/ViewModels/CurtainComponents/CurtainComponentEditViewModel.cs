@@ -1,9 +1,9 @@
 
-using MadWin.Core.Common;
+using MadWin.Domain.Common;
 using System.ComponentModel.DataAnnotations;
 
 
-namespace Shop2City.WebHost.ViewModels.CurtainComponents
+namespace MadWin.WebHost.ViewModels.CurtainComponents
 {
     public class CurtainComponentEditViewModel
     {

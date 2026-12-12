@@ -1,6 +1,6 @@
 ﻿using MadWin.Application.Services;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Lookups.DeliveryMethods;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Lookups.DeliveryMethods;
 using System;
 using System.Collections.Generic;
 using System.Linq;

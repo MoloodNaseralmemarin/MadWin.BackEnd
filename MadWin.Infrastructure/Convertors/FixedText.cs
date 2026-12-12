@@ -1,4 +1,4 @@
-﻿namespace Shop2City.Core.Convertors
+﻿namespace MadWin.Infrastructure.Convertors
 {
     public class FixedText
     {

@@ -2,11 +2,11 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using MadWin.Core.Entities.Permissions;
-using MadWin.Core.Entities.Users;
+using MadWin.Domain.Entities.Permissions;
+using MadWin.Domain.Entities.Users;
 
 
-namespace Shop2City.Core.Services.Permissions
+namespace MadWin.Infrastructure.Repositories.Services.Permissions
 {
     public interface IPermissionService
     {

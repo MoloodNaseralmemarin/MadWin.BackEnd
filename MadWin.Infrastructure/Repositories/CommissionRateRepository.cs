@@ -1,7 +1,7 @@
-﻿using MadWin.Core.Entities.CommissionRates;
-using MadWin.Core.Entities.Orders;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Lookups.CommissionRates;
+﻿using MadWin.Domain.Entities.CommissionRates;
+using MadWin.Domain.Entities.Orders;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Lookups.CommissionRates;
 using MadWin.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 using System;

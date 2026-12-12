@@ -1,14 +1,14 @@
 ﻿using MadWin.Application.Services;
-using MadWin.Core.DTOs.DisCounts;
-using MadWin.Core.Entities.CommissionRates;
-using MadWin.Core.Entities.Discounts;
+using MadWin.Domain.DTOs.DisCounts;
+using MadWin.Domain.Entities.CommissionRates;
+using MadWin.Domain.Entities.Discounts;
 using MadWin.Infrastructure.Convertors;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Shop2City.WebHost.Dtos.Discounts;
-using Shop2City.WebHost.ViewModels.CommissionRates;
+using MadWin.WebHost.Dtos.Discounts;
+using MadWin.WebHost.ViewModels.CommissionRates;
 
-namespace Shop2City.WebHost.Areas.Admin.Controllers
+namespace MadWin.WebHost.Areas.Admin.Controllers
 {
     [Authorize]
     [Area("Admin")]

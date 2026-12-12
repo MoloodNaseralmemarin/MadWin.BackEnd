@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Shop2City.Core.DTOs.PropertyTitles;
+using MadWin.Domain.DTOs.PropertyTitles;
 
-namespace Shop2City.Core.Services.PropertyTitles
+namespace MadWin.Infrastructure.Repositories.Services.PropertyTitles
 {
     public interface IPropertyTitleService
     {

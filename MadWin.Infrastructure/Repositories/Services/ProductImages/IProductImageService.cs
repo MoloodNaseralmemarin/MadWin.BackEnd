@@ -1,8 +1,8 @@
 ﻿
 
-using MadWin.Core.Entities.Products;
+using MadWin.Domain.Entities.Products;
 
-namespace Shop2City.Core.Services.ProductImages
+namespace MadWin.Infrastructure.Repositories.Services.ProductImages
 {
     public interface IProductImageService
     {

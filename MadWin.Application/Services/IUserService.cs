@@ -1,6 +1,6 @@
 ﻿using MadWin.Application.DTOs.Account;
-using MadWin.Core.DTOs.Users;
-using MadWin.Core.Entities.Users;
+using MadWin.Domain.DTOs.Users;
+using MadWin.Domain.Entities.Users;
 using System;
 using System.Collections.Generic;
 using System.Linq;

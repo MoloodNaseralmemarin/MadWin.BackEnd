@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Shop2City.WebHost.ViewModels.CommissionRates
+namespace MadWin.WebHost.ViewModels.CommissionRates
 {
     public class DiscountsEditViewModel
     {

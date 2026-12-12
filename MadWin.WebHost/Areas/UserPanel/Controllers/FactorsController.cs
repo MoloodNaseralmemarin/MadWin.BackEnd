@@ -1,12 +1,12 @@
 ﻿using MadWin.Application.Repositories;
 using MadWin.Application.Services;
-using MadWin.Core.DTOs.Fators;
-using MadWin.Core.DTOs.FilterParameters;
+using MadWin.Domain.DTOs.Fators;
+using MadWin.Domain.DTOs.FilterParameters;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace Shop2City.WebHost.Areas.UserPanel.Controllers
+namespace MadWin.WebHost.Areas.UserPanel.Controllers
 {
     [Authorize]
     [Area("UserPanel")]

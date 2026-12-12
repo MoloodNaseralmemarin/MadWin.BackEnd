@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.DependencyInjection;
-using Shop2City.Core.Services.Permissions;
+using MadWin.Infrastructure.Repositories.Services.Permissions;
 using System.Security.Claims;
 
-namespace Shop2City.Core.Security
+namespace MadWin.Infrastructure.Helpers
 {
     public class PermissionCheckerAttribute : AuthorizeAttribute, IAsyncAuthorizationFilter
     {

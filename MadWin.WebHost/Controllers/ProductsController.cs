@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
 
-namespace Shop2City.WebHost.Controllers
+namespace MadWin.WebHost.Controllers
 {
     public class ProductsController : Controller
     {

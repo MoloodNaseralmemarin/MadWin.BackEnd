@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "Shop2City.WebHost": {
+    "MadWin.WebHost": {
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {

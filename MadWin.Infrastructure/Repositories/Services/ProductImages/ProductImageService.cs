@@ -1,8 +1,8 @@
 ﻿using MadWin.Infrastructure.Context;
-using MadWin.Core.Entities.Products;
+using MadWin.Domain.Entities.Products;
 using Microsoft.EntityFrameworkCore;
 
-namespace Shop2City.Core.Services.ProductImages
+namespace MadWin.Infrastructure.Repositories.Services.ProductImages
 {
     public class ProductImageService : IProductImageService
     {

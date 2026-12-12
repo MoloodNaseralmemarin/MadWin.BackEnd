@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Linq;
 using MadWin.Infrastructure.Context;
-using MadWin.Core.Entities.Properties;
+using MadWin.Domain.Entities.Properties;
 using Microsoft.EntityFrameworkCore;
-using Shop2City.Core.DTOs.PropertyTitles;
+using MadWin.Domain.DTOs.PropertyTitles;
 
-namespace Shop2City.Core.Services.PropertyTitles
+namespace MadWin.Infrastructure.Repositories.Services.PropertyTitles
 {
     public class PropertyTitleService : IPropertyTitleService
     {

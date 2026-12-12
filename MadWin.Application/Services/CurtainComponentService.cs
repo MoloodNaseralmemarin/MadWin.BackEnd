@@ -1,6 +1,6 @@
 ﻿using MadWin.Application.DTOs.CommissionRates;
-using MadWin.Core.Entities.CurtainComponents;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.Entities.CurtainComponents;
+using MadWin.Domain.Interfaces;
 
 namespace MadWin.Application.Services
 {

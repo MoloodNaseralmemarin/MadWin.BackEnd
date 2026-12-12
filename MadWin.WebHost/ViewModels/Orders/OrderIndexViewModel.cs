@@ -1,6 +1,6 @@
-﻿using MadWin.Core.DTOs.Orders;
+﻿using MadWin.Domain.DTOs.Orders;
 
-namespace Shop2City.WebHost.ViewModels.Orders
+namespace MadWin.WebHost.ViewModels.Orders
 {
     public class OrderIndexViewModel
     {

@@ -1,19 +1,19 @@
 using MadWin.Application.Services;
-using MadWin.Core.Entities.Advices;
-using MadWin.Core.Entities.Factors;
-using MadWin.Core.Entities.Orders;
-using MadWin.Core.Entities.SentMessages;
-using MadWin.Core.Entities.Transactions;
-using MadWin.Core.Entities.Users;
+using MadWin.Domain.Entities.Advices;
+using MadWin.Domain.Entities.Factors;
+using MadWin.Domain.Entities.Orders;
+using MadWin.Domain.Entities.SentMessages;
+using MadWin.Domain.Entities.Transactions;
+using MadWin.Domain.Entities.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
-using Shop2City.Core.Services.Transactions;
+using MadWin.Infrastructure.Repositories.Services.Transactions;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 
-namespace Shop2City.WebHost.Controllers
+namespace MadWin.WebHost.Controllers
 {
     public class PaymentController : Controller
     {

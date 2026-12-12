@@ -1,11 +1,11 @@
 
 using MadWin.Application.DTOs.Cart;
 using MadWin.Application.Services;
-using MadWin.Core.DTOs.Orders;
+using MadWin.Domain.DTOs.Orders;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace Shop2City.WebHost.Controllers
+namespace MadWin.WebHost.Controllers
 {
     public class FactorsController : Controller
     {

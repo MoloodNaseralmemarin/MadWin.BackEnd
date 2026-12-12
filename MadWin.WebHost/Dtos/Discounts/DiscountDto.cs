@@ -1,4 +1,4 @@
-﻿namespace Shop2City.WebHost.Dtos.Discounts
+﻿namespace MadWin.WebHost.Dtos.Discounts
 {
     public class CheckDiscountDto
         {

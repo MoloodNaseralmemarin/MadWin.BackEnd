@@ -3,9 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Shop2City.Core.Services.Products;
+using MadWin.Application.Services.Products;
 
-namespace Shop2City.Web.ViewComponents
+namespace MadWin.WebHost.ViewComponents
 {
     public class CategoryTooriTwoLayerComponent : ViewComponent
     {

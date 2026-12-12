@@ -1,5 +1,5 @@
 ﻿using MadWin.Infrastructure.Context;
-using MadWin.Core.Entities.Properties;
+using MadWin.Domain.Entities.Properties;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Shop2City.Core.Services.PropertyTechnicalProducts
+namespace MadWin.Infrastructure.Repositories.Services.PropertyTechnicalProducts
 {
     public class PropertyTechnicalProductService : IPropertyTechnicalProductService
     {

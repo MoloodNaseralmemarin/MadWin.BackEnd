@@ -1,9 +1,9 @@
 ﻿
 
-using MadWin.Core.DTOs.Products;
-using MadWin.Core.Entities.Products;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Lookups.Products;
+using MadWin.Domain.DTOs.Products;
+using MadWin.Domain.Entities.Products;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Lookups.Products;
 using MadWin.Infrastructure.Context;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;

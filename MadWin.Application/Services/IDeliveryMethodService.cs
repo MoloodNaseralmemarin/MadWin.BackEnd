@@ -1,4 +1,4 @@
-﻿using MadWin.Core.Lookups.DeliveryMethods;
+﻿using MadWin.Domain.Lookups.DeliveryMethods;
 
 namespace MadWin.Application.Services
 {

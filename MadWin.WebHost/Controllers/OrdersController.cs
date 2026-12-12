@@ -1,17 +1,17 @@
 ﻿
 using MadWin.Application.Services;
-using MadWin.Core.DTOs.Orders;
-using MadWin.Core.Entities.Users;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Lookups.CommissionRates;
+using MadWin.Domain.DTOs.Orders;
+using MadWin.Domain.Entities.Users;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Lookups.CommissionRates;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Shop2City.Core.Services.Products;
-using Shop2City.WebHost.ViewModels.Orders;
+using MadWin.Application.Services.Products;
+using MadWin.WebHost.ViewModels.Orders;
 using System.Security.Claims;
 
-namespace Shop2City.Web.Areas.UserPanel.Controllers
+namespace MadWin.WebHost.Controllers
 {
     [Authorize]
     public class OrdersController : Controller

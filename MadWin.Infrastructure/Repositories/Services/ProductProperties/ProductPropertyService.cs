@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Shop2City.Core.DTOs.ProductPropertise;
+using MadWin.Domain.DTOs.ProductPropertise;
 using MadWin.Infrastructure.Context;
 
-namespace Shop2City.Core.Services.ProductProperties
+namespace MadWin.Infrastructure.Repositories.Services.ProductProperties
 {
     public class ProductPropertyService : IProductPropertyService
     {

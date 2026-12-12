@@ -1,7 +1,7 @@
 ﻿
-using MadWin.Core.Entities.Orders;
-using MadWin.Core.Entities.SentMessages;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.Entities.Orders;
+using MadWin.Domain.Entities.SentMessages;
+using MadWin.Domain.Interfaces;
 using MadWin.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 

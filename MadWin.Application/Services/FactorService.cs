@@ -1,6 +1,6 @@
-﻿using MadWin.Core.DTOs.Fators;
-using MadWin.Core.Entities.Factors;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.Fators;
+using MadWin.Domain.Entities.Factors;
+using MadWin.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 

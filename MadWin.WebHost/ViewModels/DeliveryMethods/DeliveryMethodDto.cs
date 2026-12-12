@@ -1,4 +1,4 @@
-﻿namespace Shop2City.WebHost.ViewModels.DeliveryMethods
+﻿namespace MadWin.WebHost.ViewModels.DeliveryMethods
 {
     public class DeliveryMethodDto
     {

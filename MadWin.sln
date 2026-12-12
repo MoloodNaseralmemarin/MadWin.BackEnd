@@ -5,7 +5,7 @@ VisualStudioVersion = 18.14.12504.191
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MadWin.Application", "MadWin.Application\MadWin.Application.csproj", "{2B191C2B-BFFE-4E91-BD85-D0C826B12567}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MadWin.Core", "MadWin.Core\MadWin.Core.csproj", "{F4193FA1-CDF3-4240-BF96-2CE2DCD73BDA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MadWin.Domain", "MadWin.Domain\MadWin.Domain.csproj", "{F4193FA1-CDF3-4240-BF96-2CE2DCD73BDA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MadWin.Infrastructure", "MadWin.Infrastructure\MadWin.Infrastructure.csproj", "{59348AC7-7169-4C94-936B-1F04D2FF6DCB}"
 EndProject

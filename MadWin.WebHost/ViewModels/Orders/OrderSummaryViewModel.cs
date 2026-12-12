@@ -1,7 +1,7 @@
-﻿using MadWin.Core.DTOs.Orders;
-using MadWin.Core.Lookups.DeliveryMethods;
+﻿using MadWin.Domain.DTOs.Orders;
+using MadWin.Domain.Lookups.DeliveryMethods;
 
-namespace Shop2City.WebHost.ViewModels.Orders
+namespace MadWin.WebHost.ViewModels.Orders
 {
     public class OrderSummaryViewModel
     {

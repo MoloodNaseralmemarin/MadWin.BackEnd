@@ -1,9 +1,9 @@
 ﻿
-using MadWin.Core.DTOs.Fators;
-using MadWin.Core.DTOs.FilterParameters;
-using MadWin.Core.DTOs.Orders;
-using MadWin.Core.Entities.Orders;
-using MadWin.Core.Interfaces;
+using MadWin.Domain.DTOs.Fators;
+using MadWin.Domain.DTOs.FilterParameters;
+using MadWin.Domain.DTOs.Orders;
+using MadWin.Domain.Entities.Orders;
+using MadWin.Domain.Interfaces;
 
 namespace MadWin.Application.Services
 {

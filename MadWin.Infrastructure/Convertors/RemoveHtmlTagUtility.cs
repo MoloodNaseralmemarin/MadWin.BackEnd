@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace Shop2City.Core.Convertors
+namespace MadWin.Infrastructure.Convertors
 {
     public class RemoveHtmlTagUtility
     {

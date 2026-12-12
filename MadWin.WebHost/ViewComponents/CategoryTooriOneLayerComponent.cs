@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Shop2City.Core.Services.Products;
+using MadWin.Application.Services.Products;
 
-namespace Shop2City.WebHost.ViewComponents
+namespace MadWin.WebHost.ViewComponents
 {
     public class CategoryTooriOneLayerComponent : ViewComponent
     {

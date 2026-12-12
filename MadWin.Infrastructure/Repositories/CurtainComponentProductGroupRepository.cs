@@ -1,6 +1,6 @@
-﻿using MadWin.Core.DTOs.Calculations;
-using MadWin.Core.Entities.CurtainComponents;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.Calculations;
+using MadWin.Domain.Entities.CurtainComponents;
+using MadWin.Domain.Interfaces;
 using MadWin.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 

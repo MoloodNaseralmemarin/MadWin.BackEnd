@@ -1,12 +1,12 @@
-﻿using MadWin.Core.DTOs.Products;
-using MadWin.Core.DTOs.Users;
-using MadWin.Core.Entities.Products;
-using MadWin.Core.Entities.Properties;
-using MadWin.Core.Interfaces;
+﻿using MadWin.Domain.DTOs.Products;
+using MadWin.Domain.DTOs.Users;
+using MadWin.Domain.Entities.Products;
+using MadWin.Domain.Entities.Properties;
+using MadWin.Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace Shop2City.Core.Services.Products
+namespace MadWin.Application.Services.Products
 {
     public interface IProductService
     {

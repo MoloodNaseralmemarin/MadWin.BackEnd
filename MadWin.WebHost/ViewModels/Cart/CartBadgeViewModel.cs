@@ -1,4 +1,4 @@
-﻿namespace Shop2City.WebHost.ViewModels.Cart
+﻿namespace MadWin.WebHost.ViewModels.Cart
 {
     public class CartBadgeViewModel
     {

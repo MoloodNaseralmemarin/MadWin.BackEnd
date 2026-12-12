@@ -1,7 +1,7 @@
-﻿using MadWin.Core.Common;
+﻿using MadWin.Domain.Common;
 using System.ComponentModel.DataAnnotations;
 
-namespace Shop2City.WebHost.ViewModels.Users
+namespace MadWin.WebHost.ViewModels.Users
 {
     public class EditUserViewModel
     {

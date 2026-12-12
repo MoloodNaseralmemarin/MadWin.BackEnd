@@ -1,8 +1,8 @@
 ﻿using Ghasedak.Core;
-using MadWin.Core.DTOs.Users;
-using MadWin.Core.Entities.SentMessages;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Settings;
+using MadWin.Domain.DTOs.Users;
+using MadWin.Domain.Entities.SentMessages;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Settings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 

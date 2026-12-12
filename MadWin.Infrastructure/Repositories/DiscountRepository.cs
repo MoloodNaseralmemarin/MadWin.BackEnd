@@ -1,9 +1,9 @@
-﻿using MadWin.Core.DTOs.DisCounts;
-using MadWin.Core.DTOs.Users;
-using MadWin.Core.Entities.Discounts;
-using MadWin.Core.Entities.Users;
-using MadWin.Core.Interfaces;
-using MadWin.Core.Lookups.Discounts;
+﻿using MadWin.Domain.DTOs.DisCounts;
+using MadWin.Domain.DTOs.Users;
+using MadWin.Domain.Entities.Discounts;
+using MadWin.Domain.Entities.Users;
+using MadWin.Domain.Interfaces;
+using MadWin.Domain.Lookups.Discounts;
 using MadWin.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 
