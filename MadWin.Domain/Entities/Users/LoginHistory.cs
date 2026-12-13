@@ -1,24 +1,35 @@
-﻿namespace MadWin.Domain.Entities.Users
+using MadWin.Domain.Entities.Common;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace MadWin.Domain.Entities.Users
 {
-   public class LoginHistory
+    /// <summary>
+    /// Records a user login attempt (for audit and security).
+    /// </summary>
+    [Table("LoginHistories", Schema = "Users")]
+    public class LoginHistory : BaseEntity
     {
-        #region ctor
-        public LoginHistory()
-        {
-                
-        }
-        #endregion
-        #region Field
-        public int LoginHistoryId { get; set; }
+        #region Properties
 
-        public int UserId { get; set; }
+        [Display(Name = "کاربر")]
+        public Guid UserId { get; set; }
 
+        [Display(Name = "آدرس صفحه")]
+        [MaxLength(500)]
         public string Url { get; set; }
 
+        [Display(Name = "شناسه کوکی")]
+        [MaxLength(200)]
         public string CookieId { get; set; }
+
         #endregion
-        #region Relationship
+
+        #region Relationships
+
+        [ForeignKey(nameof(UserId))]
         public User User { get; set; }
+
         #endregion
     }
 }

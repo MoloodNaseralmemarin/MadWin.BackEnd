@@ -117,7 +117,7 @@ namespace MadWin.Infrastructure.Context
                 .HasQueryFilter(u => !u.IsDelete);
 
             modelBuilder.Entity<ProductGallery>()
-                .HasQueryFilter(u => !u.isDelete);
+                .HasQueryFilter(u => !u.IsDelete);
 
 
 

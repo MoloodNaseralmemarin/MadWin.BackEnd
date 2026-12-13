@@ -48,7 +48,7 @@ public sealed class ProductsController : ControllerBase
                 p.Price,
                 p.IsStatus,
                 p.ProductGalleries
-                    .Where(g => !g.isDelete)
+                    .Where(g => !g.IsDelete)
                     .OrderBy(g => g.ProductGalleryId)
                     .Select(g => g.FileName)
                     .FirstOrDefault()))
@@ -75,7 +75,7 @@ public sealed class ProductsController : ControllerBase
                 p.Price,
                 p.IsStatus,
                 p.ProductGalleries
-                    .Where(g => !g.isDelete)
+                    .Where(g => !g.IsDelete)
                     .OrderBy(g => g.ProductGalleryId)
                     .Select(g => new ProductImageDto(g.FileName, g.Title, g.Alt))
                     .ToList()))

@@ -1,26 +1,30 @@
-﻿using System.ComponentModel.DataAnnotations;
+using MadWin.Domain.Entities.Common;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MadWin.Domain.Entities.Users
 {
-   public class UserRole
+    /// <summary>
+    /// Join table between <see cref="User"/> and <see cref="Role"/>.
+    /// </summary>
+    [Table("UserRoles", Schema = "Users")]
+    public class UserRole : BaseEntity
     {
-        #region Ctor
-        public UserRole()
-        {
-        }
+        #region Properties
+
+        public Guid UserId { get; set; }
+
+        public Guid RoleId { get; set; }
+
         #endregion
 
-        #region Field
-        [Key]
-        public int userRoleId { get; set; }
-        public int userId { get; set; }
-        public int roleId { get; set; }
-        #endregion
+        #region Relationships
 
-        #region Relationship
-        public virtual User user { get; set; }
-        public virtual Role role { get; set; }
-        #endregion
+        [ForeignKey(nameof(UserId))]
+        public virtual User User { get; set; }
 
+        [ForeignKey(nameof(RoleId))]
+        public virtual Role Role { get; set; }
+
+        #endregion
     }
 }

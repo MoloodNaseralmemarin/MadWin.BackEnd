@@ -1,21 +1,26 @@
-﻿using MadWin.Domain.Entities.Common;
-using System;
-using System.Collections.Generic;
+using MadWin.Domain.Entities.Common;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MadWin.Domain.Entities.Users
 {
-    public class UserLevel:BaseEntity
+    /// <summary>
+    /// A customer loyalty level with its discount percentage.
+    /// </summary>
+    [Table("UserLevels", Schema = "Users")]
+    public class UserLevel : BaseEntity
     {
-    public UserLevel() { }
-         public string Title { get; set; }
+        #region Properties
+
+        [Display(Name = "عنوان")]
+        [Required(ErrorMessage = "لطفاً عنوان را وارد کنید.")]
+        [MaxLength(200)]
+        public string Title { get; set; }
 
         [Display(Name = "درصد")]
-        [Required(ErrorMessage = "لطفا {0} را وارد کنید")]
+        [Required(ErrorMessage = "لطفاً درصدمر وارد کنید.")]
+        [Range(0, 100, ErrorMessage = "درصد باید بین ۰ تا ۱۰۰ باشد.")]
         public int LevelPercent { get; set; }
 
+        #endregion
     }
 }

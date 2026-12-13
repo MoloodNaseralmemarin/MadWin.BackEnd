@@ -1,49 +1,73 @@
-﻿using System;
-using System.Collections.Generic;
+using MadWin.Domain.Entities.Common;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MadWin.Domain.Entities.Settings
 {
-
-    public class Setting
+    /// <summary>
+    /// Site-wide settings (single row table, key/value-free form).
+    /// </summary>
+    [Table("Settings", Schema = "Core")]
+    public class Setting : BaseEntity
     {
+        #region Properties
 
-        public Setting()
-        {
+        [Display(Name = "ایمیل")]
+        [MaxLength(200)]
+        [EmailAddress(ErrorMessage = "ایمیل معتبر نیست.")]
+        public string Email { get; set; }
 
-        }
-        public int settingId { get; set; }
+        [Display(Name = "شماره همراه")]
+        [MaxLength(20)]
+        public string CellPhone { get; set; }
 
-        public string email { get; set; }
+        [Display(Name = "شماره همراه ۲")]
+        [MaxLength(20)]
+        public string CellPhone2 { get; set; }
 
-        public string cellPhone { get; set; }
+        [Display(Name = "شماره ثابت")]
+        [MaxLength(20)]
+        public string TelPhone { get; set; }
 
-        public string cellPhone1 { get; set; }
+        [Display(Name = "شماره ثابت ۲")]
+        [MaxLength(20)]
+        public string TelPhone2 { get; set; }
 
-        public string telPhone { get; set; }
+        [Display(Name = "نام لوگو")]
+        [MaxLength(300)]
+        public string LogoImageName { get; set; }
 
-        public string telPhone1 { get; set; }
+        [Display(Name = "آدرس")]
+        [MaxLength(1000)]
+        public string Address { get; set; }
 
-        public string logoImageName { get; set; }
+        [Display(Name = "کپی‌رایت")]
+        [MaxLength(300)]
+        public string Copyright { get; set; }
 
-        public string address { get; set; }
+        [Display(Name = "عنوان سایت (فارسی)")]
+        [MaxLength(200)]
+        public string SiteTitleFa { get; set; }
 
-        public string copyRight { get; set; }
+        [Display(Name = "عنوان سایت (انگلیسی)")]
+        [MaxLength(200)]
+        public string SiteTitleEn { get; set; }
 
-        public string siteTitleFa { get; set; }
+        [Display(Name = "توضیحات سایت")]
+        [MaxLength(2000)]
+        public string SiteDescription { get; set; }
 
-        public string siteTitleEn { get; set; }
+        [Display(Name = "کلمات کلیدی سایت")]
+        [MaxLength(500)]
+        public string SiteKeywords { get; set; }
 
-        public string siteDescription { get; set; }
+        [Display(Name = "آیکون سایت")]
+        [MaxLength(300)]
+        public string SiteFavIcon { get; set; }
 
-        public string siteKeyWords { get; set; }
+        [Display(Name = "فقط نمایش نظرات تأییدشده")]
+        public bool OnlyShowConfirmedComment { get; set; }
 
-        public string siteFavIcon { get; set; }
-
-        [Display(Name = "فقط نمایش نظرات تایید شده")]
-        public bool onlyShowConfirmedComment { get; set; }
-
-
+        #endregion
     }
 }

@@ -1,17 +1,31 @@
-﻿using MadWin.Domain.Entities.Users;
-using System.ComponentModel.DataAnnotations;
+using MadWin.Domain.Entities.Common;
+using MadWin.Domain.Entities.Users;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MadWin.Domain.Entities.Permissions
 {
-   public class RolePermission
+    /// <summary>
+    /// Join table between <see cref="Role"/> and <see cref="Permission"/>.
+    /// </summary>
+    [Table("RolePermissions", Schema = "Users")]
+    public class RolePermission : BaseEntity
     {
-        [Key]
-        public int rolePermissionId { get; set; }
-        public int roleId { get; set; }
-        public int permissionId { get; set; }
+        #region Properties
 
-        public Role role { get; set; }
-        public Permission permission { get; set; }
+        public Guid RoleId { get; set; }
 
+        public Guid PermissionId { get; set; }
+
+        #endregion
+
+        #region Relationships
+
+        [ForeignKey(nameof(RoleId))]
+        public virtual Role Role { get; set; }
+
+        [ForeignKey(nameof(PermissionId))]
+        public virtual Permission Permission { get; set; }
+
+        #endregion
     }
 }

@@ -1,31 +1,28 @@
-﻿using System.Collections.Generic;
+using MadWin.Domain.Entities.Common;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MadWin.Domain.Entities.Users
-{ 
-    public class Role
+{
+    /// <summary>
+    /// A role (customer, admin, operator, ...) that can be granted to users.
+    /// </summary>
+    [Table("Roles", Schema = "Users")]
+    public class Role : BaseEntity
     {
+        #region Properties
 
-        #region Ctor
-        public Role()
-        {
-
-        }
-
-        #endregion
-
-        #region Field
-        [Key]
-        public int roleId { get; set; }
         [Display(Name = "عنوان نقش")]
-        public string roleTitle { get; set; }
-
-        public bool isDelete { get; set; }
+        [Required(ErrorMessage = "لطفاً عنوان نقش را وارد کنید.")]
+        [MaxLength(200)]
+        public string RoleTitle { get; set; }
 
         #endregion
 
-        #region Relationship
-        public List<UserRole> userRoles { get; set; }
+        #region Relationships
+
+        public virtual List<UserRole> UserRoles { get; set; } = new List<UserRole>();
+
         #endregion
     }
 }

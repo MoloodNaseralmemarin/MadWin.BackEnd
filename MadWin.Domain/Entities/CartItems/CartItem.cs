@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,16 +6,20 @@ using System.Threading.Tasks;
 
 namespace MadWin.Domain.Entities.CartItems
 {
+    /// <summary>
+    /// An in-memory shopping-cart line for a ready-made product.
+    /// Not persisted: converted into a <see cref="Factors.FactorDetail"/> at checkout.
+    /// </summary>
     public class CartItem
     {
-        public int ProductId { get; private set; }
+        public Guid ProductId { get; private set; }
         public string Title { get; private set; }
         public string ImageName { get; private set; }
         public int Count { get; private set; }
         public decimal PricePerUnit { get; private set; }
         public decimal Price => Count * PricePerUnit;
 
-        public CartItem(int productId, string title, string imageName, decimal pricePerUnit, int count = 1)
+        public CartItem(Guid productId, string title, string imageName, decimal pricePerUnit, int count = 1)
         {
             ProductId = productId;
             Title = title;

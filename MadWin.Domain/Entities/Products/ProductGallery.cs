@@ -1,34 +1,40 @@
-﻿using MadWin.Domain.Entities.Products;
+using MadWin.Domain.Entities.Common;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-
 namespace MadWin.Domain.Entities.Products
 {
+    /// <summary>
+    /// One image of a product gallery.
+    /// </summary>
     [Table("ProductGalleries", Schema = "Production")]
-    public class ProductGallery
+    public class ProductGallery : BaseEntity
     {
-        [Key]
-        [Display(Name = "شناسه")]
-        public int ProductGalleryId { get; set; }
+        #region Properties
 
-        public int ProductId { get; set; }
+        [Display(Name = "محصول")]
+        public Guid ProductId { get; set; }
 
         [Display(Name = "تصویر محصول")]
+        [Required(ErrorMessage = "نام فایل تصویر را وارد کنید.")]
+        [MaxLength(300)]
         public string FileName { get; set; }
 
         [Display(Name = "عنوان عکس")]
+        [MaxLength(200)]
         public string Title { get; set; }
 
-
         [Display(Name = "متن جایگزین")]
+        [MaxLength(300)]
         public string Alt { get; set; }
 
-        public bool isDelete { get; set; }
+        #endregion
 
+        #region Relationships
 
-        #region Relationship
+        [ForeignKey(nameof(ProductId))]
         public Product Product { get; set; }
+
         #endregion
     }
 }

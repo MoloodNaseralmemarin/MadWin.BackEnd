@@ -1,24 +1,34 @@
-﻿using System.Collections.Generic;
+using MadWin.Domain.Entities.Common;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MadWin.Domain.Entities.Properties
 {
-    public class Property
+    /// <summary>
+    /// A product property (e.g. colour) grouped under a <see cref="PropertyTitle"/>.
+    /// </summary>
+    [Table("Properties", Schema = "Catalog")]
+    public class Property : BaseEntity
     {
-        #region Ctor
-        public Property()
-        {
+        #region Properties
 
-        }
-        #endregion
-        #region Field
-        [Key]
-        public int propertyId { get; set; }
+        [Display(Name = "عنوان")]
+        [Required(ErrorMessage = "لطفاً عنوان را وارد کنید.")]
+        [MaxLength(200)]
         public string Title { get; set; }
+
+        [Display(Name = "گروه ویژگی")]
+        public Guid PropertyTitleId { get; set; }
+
         #endregion
-        #region Relationship
+
+        #region Relationships
+
+        [ForeignKey(nameof(PropertyTitleId))]
         public PropertyTitle PropertyTitle { get; set; }
-        public List<ProductProperty> ProductProperties { get; set; }
+
+        public virtual List<ProductProperty> ProductProperties { get; set; } = new List<ProductProperty>();
+
         #endregion
     }
 }

@@ -1,78 +1,63 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using MadWin.Domain.Entities.Properties;
 using MadWin.Domain.Entities.Common;
-using MadWin.Domain.Entities.Users;
 using MadWin.Domain.Entities.Factors;
-
+using MadWin.Domain.Entities.Properties;
 
 namespace MadWin.Domain.Entities.Products
 {
+    /// <summary>
+    /// A sellable item: a ready-made curtain, fabric, or accessory.
+    /// </summary>
     [Table("Products", Schema = "Production")]
-    public class Product:BaseEntity
+    public class Product : BaseEntity
     {
-        #region ctor
-        public Product()
-        {
-            CreateDate=DateTime.Now;
-            LastUpdateDate=DateTime.Now;
-            IsDelete = false;
-        }
-        #endregion
-        #region Field
-
-        [Display(Name = "کاربر ثبت کننده")]
-        public int UserId { get; set; }
+        #region Properties
 
         [Required]
-        [Display(Name = "دسته اصلی")]
-        public int ProductGroupId { get; set; }
+        [Display(Name = "دسته‌بندی")]
+        public Guid CategoryId { get; set; }
 
-        [Display(Name = "گروه اصلی")]
-        public int? CategoryId { get; set; }
-
-        [Display(Name = "گروه فرعی")]
-        public int? SubCategoryId { get; set; }
-
+        [Required]
+        [MaxLength(300)]
         [Display(Name = "عنوان ( حداقل سه کلمه)")]
-        public string? Title { get; set; }
+        public string Title { get; set; }
 
-
+        [MaxLength(500)]
         [Display(Name = "توضیح مختصر")]
         public string? ShortDescription { get; set; }
 
-
+        [MaxLength(4000)]
         [Display(Name = "توضیح کامل")]
         public string? FullDescription { get; set; }
 
+        [Required]
+        [Column(TypeName = "decimal(18, 0)")]
         [Display(Name = "قیمت")]
-    
-        public int Price { get; set; }
+        public decimal Price { get; set; }
 
-
+        [MaxLength(300)]
         [Display(Name = "کلمه کلیدی")]
         public string? Tags { get; set; }
 
         [Display(Name = "موجود / ناموجود")]
-        public bool IsStatus { get; set; }
+        public bool IsAvailable { get; set; }
 
         #endregion
-        #region Relationship
 
-        [ForeignKey("ProductGroupId")]
-        public ProductGroup? ProductGroup { get; set; }
-        [ForeignKey("CategoryId")]
-        public ProductGroup? Category { get; set; }
-        [ForeignKey("SubCategoryId")]
-        public ProductGroup? SubCategory { get; set; }
-        public User User { get; set; }
-        public List<ProductGallery> ProductGalleries { get; set; }
+        #region Relationships
+
+        [ForeignKey(nameof(CategoryId))]
+        public Category? Category { get; set; }
+
+        public List<ProductGallery> ProductGalleries { get; set; } = new List<ProductGallery>();
+
         public List<ProductProperty>? ProductProperties { get; set; }
 
         public List<PropertyTechnicalProduct>? PropertyTechnicalProducts { get; set; }
+
         public virtual List<FactorDetail>? FactorDetails { get; set; }
 
         #endregion
     }
 }
-

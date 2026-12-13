@@ -1,22 +1,28 @@
-﻿using System.ComponentModel.DataAnnotations;
+using MadWin.Domain.Entities.Common;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MadWin.Domain.Entities.Properties
 {
-   public class PropertyTechnical
+    /// <summary>
+    /// A technical specification name (e.g. "Material", "Roll width").
+    /// </summary>
+    [Table("PropertyTechnicals", Schema = "Catalog")]
+    public class PropertyTechnical : BaseEntity
     {
-        #region ctor
-        public PropertyTechnical()
-        {
+        #region Properties
 
-        }
+        [Display(Name = "عنوان")]
+        [Required(ErrorMessage = "لطفاً عنوان را وارد کنید.")]
+        [MaxLength(200)]
+        public string Title { get; set; }
+
         #endregion
-        #region Field
-        [Key]
-        public int propertyTechnicalId { get; set; }
-        public string propertyTechnicalTitle { get; set; }
-        #endregion
-        #region Relationship
-        public  List<PropertyTechnicalProduct> PropertyTechnicalProducts { get; set; }
+
+        #region Relationships
+
+        public virtual List<PropertyTechnicalProduct> PropertyTechnicalProducts { get; set; } = new List<PropertyTechnicalProduct>();
+
         #endregion
     }
 }
