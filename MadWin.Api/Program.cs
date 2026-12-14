@@ -4,6 +4,7 @@ using MadWin.Infrastructure.Composition;
 using MadWin.Infrastructure.Context;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -80,6 +81,16 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapOpenApi();
+
+// ────── Scalar: مستندسازی تعاملی API ──────
+app.MapScalarApiReference(options =>
+{
+    options.Title = "MadWin API";
+    options.Theme = ScalarTheme.DeepSpace;
+    options.WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+    options.PersistentAuthentication = true;
+});
+
 app.MapHealthChecks("/health");
 
 app.Run();

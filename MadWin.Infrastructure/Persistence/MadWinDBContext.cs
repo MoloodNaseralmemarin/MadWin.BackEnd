@@ -41,7 +41,7 @@ namespace MadWin.Infrastructure.Context
         #endregion
 
         #region Products Tables
-        public virtual DbSet<ProductGroup> ProductGroups { get; set; }
+        public virtual DbSet<Category> ProductGroups { get; set; }
         public virtual DbSet<Product> Products { get; set; }
         public virtual DbSet<ProductGallery> ProductGalleries { get; set; }
 
@@ -95,7 +95,7 @@ namespace MadWin.Infrastructure.Context
         public virtual DbSet<Sms> SentMessages { get; set; }
 
 
-        public virtual DbSet<AdviceModel> Advices { get; set; }
+        //public virtual DbSet<AdviceModel> Advices { get; set; }
 
         public virtual DbSet<TransactionModel> Transactions { get; set; }
 
@@ -110,7 +110,7 @@ namespace MadWin.Infrastructure.Context
             foreach (var fk in cascadeFKs)
                 fk.DeleteBehavior = DeleteBehavior.Restrict;
 
-            modelBuilder.Entity<ProductGroup>()
+            modelBuilder.Entity<Category>()
                 .HasQueryFilter(u => !u.IsDelete);
 
             modelBuilder.Entity<Product>()

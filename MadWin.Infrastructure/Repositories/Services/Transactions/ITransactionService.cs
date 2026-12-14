@@ -8,6 +8,6 @@ namespace MadWin.Infrastructure.Repositories.Services.Transactions
     {
         Task AddTransaction(TransactionModel transaction);
 
-        Task AddAdvice(AdviceModel transaction);
+        //Task AddAdvice(AdviceModel transaction);
     }
 }

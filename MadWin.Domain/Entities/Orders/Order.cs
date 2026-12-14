@@ -5,6 +5,7 @@ using MadWin.Domain.Entities.Discounts;
 using MadWin.Domain.Entities.Users;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using MadWin.Domain.Entities.Products;
 
 namespace MadWin.Domain.Entities.Orders
 {

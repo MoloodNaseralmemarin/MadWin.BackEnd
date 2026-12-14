@@ -17,7 +17,7 @@ namespace MadWin.Application.Services
         {
              _productGroupRepository = productGroupRepository;   
         }
-        public async Task<IEnumerable<ProductGroup>> AllProductGroupsAsync()
+        public async Task<IEnumerable<Category>> AllProductGroupsAsync()
         {
             return await _productGroupRepository.GetAllAsync();
         }

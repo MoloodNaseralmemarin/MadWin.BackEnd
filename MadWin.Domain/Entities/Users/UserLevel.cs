@@ -1,5 +1,6 @@
 using MadWin.Domain.Entities.Common;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MadWin.Domain.Entities.Users
 {

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace MadWin.Domain.Interfaces
 {
-    public interface IProductGroupRepository:IGenericRepository<ProductGroup>
+    public interface IProductGroupRepository:IGenericRepository<Category>
     {
         Task<ProductGroupForAdminDto> GetAllProductGroupsAsync(int pageId = 1, string filterTitle = "");
     }

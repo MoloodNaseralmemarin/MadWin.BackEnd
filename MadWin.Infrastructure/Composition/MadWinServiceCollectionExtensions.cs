@@ -69,6 +69,7 @@ public static class MadWinServiceCollectionExtensions
         services.AddScoped<IUserDiscountCodeRepository, UserDiscountCodeRepository>();
         services.AddScoped<IPermissionService, PermissionService>();
         services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IProductGroupRepository, ProductGroupRepository>();
         services.AddScoped<IProductGroupService, ProductGroupService>();
         services.AddScoped<ICartRepository, CartRepository>();

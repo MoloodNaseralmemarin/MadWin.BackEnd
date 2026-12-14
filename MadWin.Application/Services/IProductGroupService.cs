@@ -5,7 +5,7 @@ namespace MadWin.Application.Services
 {
     public interface IProductGroupService
     {
-        Task<IEnumerable<ProductGroup>> AllProductGroupsAsync();
+        Task<IEnumerable<Category>> AllProductGroupsAsync();
         Task<ProductGroupForAdminDto> GetAllProductGroupsAsync(int pageId = 1, string filterTitle = "");
     }
 }

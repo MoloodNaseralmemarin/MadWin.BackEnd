@@ -1,4 +1,5 @@
 using MadWin.Domain.Entities.Common;
+using MadWin.Domain.Entities.Users;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MadWin.Domain.Entities.Products

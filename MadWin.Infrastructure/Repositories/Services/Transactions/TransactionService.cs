@@ -14,11 +14,11 @@ namespace MadWin.Infrastructure.Repositories.Services.Transactions
             _context = context;   
         }
 
-        public async Task AddAdvice(AdviceModel advice)
-        {
-            _context.Advices.Add(advice);
-            await _context.SaveChangesAsync();
-        }
+        //public async Task AddAdvice(AdviceModel advice)
+        //{
+        //    _context.Advices.Add(advice);
+        //    await _context.SaveChangesAsync();
+        //}
 
         public async Task AddTransaction(TransactionModel transaction)
         {

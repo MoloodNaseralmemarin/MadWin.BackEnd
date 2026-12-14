@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace MadWin.Infrastructure.Repositories
 {
-    public class ProductGroupRepository : GenericRepository<ProductGroup>, IProductGroupRepository
+    public class ProductGroupRepository : GenericRepository<Category>, IProductGroupRepository
     {
         private readonly MadWinDBContext _context;
         public ProductGroupRepository(MadWinDBContext context) : base(context)
@@ -22,38 +22,38 @@ namespace MadWin.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<ProductGroupForAdminDto> GetAllProductGroupsAsync(int pageId = 1, string filterTitle = "")
-        {
-            IQueryable<ProductGroup> result = GetQuery()
-                .IgnoreQueryFilters()
-                .Where(pg => !pg.IsDelete);
+        //public async Task<ProductGroupForAdminDto> GetAllProductGroupsAsync(int pageId = 1, string filterTitle = "")
+        //{
+        //    IQueryable<Category> result = GetQuery()
+        //        .IgnoreQueryFilters()
+        //        .Where(pg => !pg.IsDelete);
 
-            if (!string.IsNullOrEmpty(filterTitle))
-            {
-                result = result.Where(u => u.Title.Contains(filterTitle));
-            }
+        //    if (!string.IsNullOrEmpty(filterTitle))
+        //    {
+        //        result = result.Where(u => u.Title.Contains(filterTitle));
+        //    }
 
-            int take = 10;
-            int skip = (pageId - 1) * take;
+        //    int take = 10;
+        //    int skip = (pageId - 1) * take;
 
-            var list = new ProductGroupForAdminDto
-            {
-                CurrentPage = pageId,
-                CountPage = (int)Math.Ceiling(result.Count() / (double)take),
-                ProductGroups = await result
-                    .OrderBy(pg => pg.Id)
-                    .Skip(skip)
-                    .Take(take)
-                    .Select(pg => new ProductGroupItemForAdminDto
-                    {
-                        Id = pg.Id,
-                        Title=pg.Title,
-                        ParentId = pg.ParentId
-                    })
-                    .ToListAsync()
-            };
-            return list;
-        }
+        //    var list = new ProductGroupForAdminDto
+        //    {
+        //        CurrentPage = pageId,
+        //        CountPage = (int)Math.Ceiling(result.Count() / (double)take),
+        //        ProductGroups = await result
+        //            .OrderBy(pg => pg.Id)
+        //            .Skip(skip)
+        //            .Take(take)
+        //            .Select(pg => new ProductGroupItemForAdminDto
+        //            {
+        //                Id = pg.Id,
+        //                Title=pg.Title,
+        //                ParentId = pg.ParentId
+        //            })
+        //            .ToListAsync()
+        //    };
+        //    return list;
+        //}
 
     }
 }
