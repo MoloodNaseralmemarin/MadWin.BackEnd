@@ -1,15 +1,25 @@
-using System.Threading.RateLimiting;
 using MadWin.Api.Auth;
-using MadWin.Infrastructure.Composition;
+using MadWin.Domain.Interfaces;
 using MadWin.Infrastructure.Context;
+using MadWin.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // ────── سرویس‌های مشترک با MadWin.WebHost ──────
-builder.Services.AddMadWinCore(builder.Configuration, builder.Environment.EnvironmentName);
+builder.Services.AddDbContext<MadWinDBContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("Development")));
+
+// ────── ریپازیتوری‌ها ──────
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IBrandRepository, BrandRepository>();
+builder.Services.AddScoped<IColorRepository, ColorRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 // ────── JWT ──────
 using var bootstrapLoggerFactory = LoggerFactory.Create(logging => logging.AddConsole());
@@ -69,6 +79,17 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// ────── فایل‌های استاتیک: تصاویر محصولات از wwwroot/images سرو می‌شوند ──────
+// مسیر نمونه: /images/products/OkeanosSeries/okeanos-1.jpg
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        // کش مرورگر برای تصاویر محصولات (۷ روز)
+        ctx.Context.Response.Headers["Cache-Control"] = "public, max-age=604800";
+    }
+});
 
 if (allowedOrigins.Length > 0)
 {

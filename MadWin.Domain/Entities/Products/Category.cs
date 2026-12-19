@@ -6,19 +6,11 @@ using MadWin.Domain.Enums;
 
 namespace MadWin.Domain.Entities.Products
 {
-    /// <summary>
-    /// Self-referencing category tree. <see cref="Kind"/> separates ready-made
-    /// curtain categories from custom-made curtain categories.
-    /// </summary>
     [Table("Categories", Schema = "Production")]
     public class Category : BaseEntity
     {
         #region Properties
 
-        /// <summary>
-        /// READY: finished curtains with fixed sizes. CUSTOM: made-to-measure curtains.
-        /// ACCESSORY: curtain supplies.
-        /// </summary>
         [Required]
         [Display(Name = "نوع دسته")]
         public CategoryKind Kind { get; set; }
@@ -34,6 +26,14 @@ namespace MadWin.Domain.Entities.Products
         [MaxLength(200)]
         [Display(Name = "عنوان لاتین")]
         public string? LatinTitle { get; set; }
+
+        [Required]
+        [MaxLength(250)]
+        [Display(Name = "اسلاگ")]
+        public string Slug { get; set; }
+
+        [Display(Name = "ترتیب نمایش")]
+        public int DisplayOrder { get; set; }
 
         [Display(Name = "فعال / غیرفعال")]
         public bool IsActive { get; set; }

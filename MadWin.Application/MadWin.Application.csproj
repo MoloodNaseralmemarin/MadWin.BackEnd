@@ -6,10 +6,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <None Remove="Services\IProductService.cs~RF77cd9d.TMP" />
-  </ItemGroup>
-
   <!-- ⚠️ موقت: CartService هنوز ISession/Controller را می‌شناسد؛ بعد از انتقال حذف می‌شود. -->
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

@@ -5,7 +5,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace MadWin.Domain.Entities.Products
 {
     /// <summary>
-    /// One image of a product gallery.
+    /// One image of a product gallery. The product also keeps a separate
+    /// <c>MainImageFileName</c> for the featured (hero) image; the gallery
+    /// holds the remaining display images.
     /// </summary>
     [Table("ProductGalleries", Schema = "Production")]
     public class ProductGallery : BaseEntity
@@ -27,6 +29,10 @@ namespace MadWin.Domain.Entities.Products
         [Display(Name = "متن جایگزین")]
         [MaxLength(300)]
         public string Alt { get; set; }
+
+        /// <summary>ترتیب نمایش عکس در گالری محصول.</summary>
+        [Display(Name = "ترتیب نمایش")]
+        public int DisplayOrder { get; set; }
 
         #endregion
 

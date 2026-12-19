@@ -14,39 +14,33 @@ namespace MadWin.Api.Controllers;
 public sealed class CategoriesController : ControllerBase
 {
     private readonly ICategoryRepository _categories;
+    private readonly IProductRepository _products;
 
-    public CategoriesController(ICategoryRepository categories) => _categories = categories;
+    public CategoriesController(ICategoryRepository categories, IProductRepository products)
+    {
+        _categories = categories;
+        _products = products;
+    }
 
-    /// <summary>همهٔ دسته‌های فعال برای نمایش در منوی سایت.</summary>
+    /// <summary>
+    /// منوی فروشگاه: فقط اسم و اسلاگ دسته‌های فعالِ نوع آماده (Kind = 1)،
+    /// مرتب بر اساس DisplayOrder. این تنها خروجی عمومی است که فرانت‌اند برای
+    /// منوی اصلی مصرف می‌کند.
+    /// </summary>
     [HttpGet("menu")]
-    [ProducesResponseType<List<CategoryTreeDto>>(StatusCodes.Status200OK)]
-    public async Task<ActionResult<List<CategoryTreeDto>>> GetMenu(CancellationToken cancellationToken)
+    [ProducesResponseType<List<CategoryMenuItemDto>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<List<CategoryMenuItemDto>>> GetMenu(CancellationToken cancellationToken)
     {
         var roots = await _categories.GetCategoriesForShowAsync();
 
-        return Ok(roots.Select(MapToTree).ToList());
+        var items = roots
+            .Select(c => new CategoryMenuItemDto(c.Id, c.Title, c.Slug, c.DisplayOrder))
+            .ToList();
+
+        return Ok(items);
     }
 
-    /// <summary>زیردسته‌های فعال یک دستهٔ والد برای نمایش در سایت.</summary>
-    [HttpGet("{parentId:guid}/subcategories")]
-    [ProducesResponseType<List<CategorySummaryDto>>(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<List<CategorySummaryDto>>> GetSubCategoriesForShow(
-        Guid parentId,
-        CancellationToken cancellationToken)
-    {
-        var parent = await _categories.GetCategoryByCategoryIdAsync(parentId);
-        if (parent is null)
-        {
-            return NotFound();
-        }
-
-        var items = await _categories.GetSubCategoriesForShowAsync(parentId);
-
-        return Ok(items.Select(MapToSummary).ToList());
-    }
-
-    /// <summary>همهٔ دسته‌ها (برای پنل مدیریت).</summary>
+    /// <summary>همهٔ دسته‌ها به‌صورت درخت (برای پنل مدیریت).</summary>
     [HttpGet]
     [ProducesResponseType<List<CategoryTreeDto>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<List<CategoryTreeDto>>> GetAll(CancellationToken cancellationToken)
@@ -55,7 +49,10 @@ public sealed class CategoriesController : ControllerBase
 
         // ساخت درخت از فهرست مسطح
         var lookup = items.ToLookup(c => c.ParentId);
-        var roots = items.Where(c => c.ParentId is null).Select(c => BuildTree(c, lookup)).ToList();
+        var roots = items
+            .Where(c => c.ParentId is null)
+            .Select(c => BuildTree(c, lookup))
+            .ToList();
 
         return Ok(roots);
     }
@@ -63,6 +60,7 @@ public sealed class CategoriesController : ControllerBase
     /// <summary>دسته‌های یک نوع خاص (آماده / سفارشی / لوازم جانبی).</summary>
     [HttpGet("kind/{kind:int}")]
     [ProducesResponseType<List<CategorySummaryDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<List<CategorySummaryDto>>> GetByKind(
         int kind,
         CancellationToken cancellationToken)
@@ -97,6 +95,7 @@ public sealed class CategoriesController : ControllerBase
     [HttpPost]
     [ProducesResponseType<CategorySummaryDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<CategorySummaryDto>> Create(
         [FromBody] CreateCategoryRequest request,
         CancellationToken cancellationToken)
@@ -115,14 +114,13 @@ public sealed class CategoriesController : ControllerBase
             }
         }
 
-        if (await _categories.GetCategoriesByKindAsync((int)request.Kind) is { } sameKind
-            && sameKind.Any(c => c.Title.Equals(request.Title, StringComparison.OrdinalIgnoreCase)))
+        if (await _categories.SlugExistsAsync(request.Slug))
         {
             return Conflict(new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,
-                Title = "عنوان دسته تکراری است",
-                Detail = "دسته‌ای با این عنوان در همین نوع از دسته‌ها وجود دارد."
+                Title = "اسلاگ تکراری است",
+                Detail = "دسته‌ای فعال با این اسلاگ وجود دارد. اسلاگ باید یکتا باشد."
             });
         }
 
@@ -132,6 +130,8 @@ public sealed class CategoriesController : ControllerBase
             ParentId = request.ParentId,
             Title = request.Title,
             LatinTitle = request.LatinTitle,
+            Slug = request.Slug,
+            DisplayOrder = request.DisplayOrder,
             IsActive = request.IsActive,
             ShowInMenu = request.ShowInMenu
         };
@@ -148,6 +148,7 @@ public sealed class CategoriesController : ControllerBase
     [HttpPut("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Update(
         Guid id,
         [FromBody] UpdateCategoryRequest request,
@@ -160,21 +161,88 @@ public sealed class CategoriesController : ControllerBase
             return NotFound();
         }
 
-        category.Title = request.Title;
-        category.LatinTitle = request.LatinTitle;
-        category.IsActive = request.IsActive;
-        category.ShowInMenu = request.ShowInMenu;
+        if (await _categories.SlugExistsAsync(request.Slug, id))
+        {
+            return Conflict(new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = "اسلاگ تکراری است",
+                Detail = "دسته‌ی فعال دیگری با این اسلاگ وجود دارد. اسلاگ باید یکتا باشد."
+            });
+        }
 
-        _categories.Update(category);
+        var tracked = await _categories.GetByIdAsync(id);
+        if (tracked is null)
+        {
+            return NotFound();
+        }
+
+        tracked.Title = request.Title;
+        tracked.LatinTitle = request.LatinTitle;
+        tracked.Slug = request.Slug;
+        tracked.DisplayOrder = request.DisplayOrder;
+        tracked.IsActive = request.IsActive;
+        tracked.ShowInMenu = request.ShowInMenu;
+
+        _categories.Update(tracked);
         await _categories.SaveChangesAsync();
 
         return NoContent();
     }
 
-    /// <summary>حذف نرم دسته (いくつかのカテゴリを一括).</summary>
+    /// <summary>فعال یا غیرفعال کردن دسته.</summary>
+    [HttpPatch("{id:guid}/active")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> SetActive(
+        Guid id,
+        [FromBody] SetCategoryActiveRequest request,
+        CancellationToken cancellationToken)
+    {
+        var tracked = await _categories.GetByIdAsync(id);
+        if (tracked is null || tracked.IsDelete)
+        {
+            return NotFound();
+        }
+
+        tracked.IsActive = request.IsActive;
+
+        _categories.Update(tracked);
+        await _categories.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    /// <summary>نمایش یا پنهان کردن دسته در منوی فروشگاه.</summary>
+    [HttpPatch("{id:guid}/show-in-menu")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> SetShowInMenu(
+        Guid id,
+        [FromBody] SetCategoryShowInMenuRequest request,
+        CancellationToken cancellationToken)
+    {
+        var tracked = await _categories.GetByIdAsync(id);
+        if (tracked is null || tracked.IsDelete)
+        {
+            return NotFound();
+        }
+
+        tracked.ShowInMenu = request.ShowInMenu;
+
+        _categories.Update(tracked);
+        await _categories.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    /// <summary>
+    /// حذف نرم دسته — در صورت داشتن زیردسته یا محصول فعال مسدود می‌شود.
+    /// </summary>
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
     {
         var category = await _categories.GetCategoryByCategoryIdAsync(id);
@@ -184,35 +252,61 @@ public sealed class CategoriesController : ControllerBase
             return NotFound();
         }
 
+        if (await _categories.HasActiveChildrenAsync(id))
+        {
+            return Conflict(new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = "دسته دارای زیردسته است",
+                Detail = "برای حذف این دسته ابتدا باید زیردسته‌های آن را حذف یا جابجا کنید."
+            });
+        }
+
+        if (await _products.CategoryIsReferencedAsync(id))
+        {
+            return Conflict(new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = "دسته دارای محصول است",
+                Detail = "برای حذف این دسته ابتدا باید محصولات آن را حذف یا جابجا کنید."
+            });
+        }
+
         await _categories.SoftDeleteFromCategoryAsync([id]);
         await _categories.SaveChangesAsync();
 
         return NoContent();
     }
 
+    private static string GetKindTitle(CategoryKind kind) => kind switch
+    {
+        CategoryKind.Ready => "آماده",
+        CategoryKind.Custom => "سفارشی",
+        CategoryKind.Accessory => "لوازم جانبی",
+        _ => kind.ToString()
+    };
+
     private static CategorySummaryDto MapToSummary(Category c) => new(
         c.Id,
         c.Title,
         c.LatinTitle,
+        c.Slug,
         c.Kind,
+        GetKindTitle(c.Kind),
         c.ParentId,
+        null,
+        c.DisplayOrder,
         c.IsActive,
         c.ShowInMenu);
-
-    private static CategoryTreeDto MapToTree(Category c) => new(
-        c.Id,
-        c.Title,
-        c.LatinTitle,
-        c.Kind,
-        c.IsActive,
-        c.ShowInMenu,
-        c.Children.Select(MapToTree).ToList());
 
     private static CategoryTreeDto BuildTree(Category c, ILookup<Guid?, Category> lookup) => new(
         c.Id,
         c.Title,
         c.LatinTitle,
+        c.Slug,
         c.Kind,
+        GetKindTitle(c.Kind),
+        c.DisplayOrder,
         c.IsActive,
         c.ShowInMenu,
         lookup[c.Id].Select(child => BuildTree(child, lookup)).ToList());

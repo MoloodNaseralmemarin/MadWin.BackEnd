@@ -12,94 +12,127 @@ namespace MadWin.Infrastructure.Repositories
     /// </summary>
     public class CategoryRepository : GenericRepository<Category>, ICategoryRepository
     {
-        private readonly MadWinDBContext _context;
+        private new readonly MadWinDBContext _context;
 
         public CategoryRepository(MadWinDBContext context) : base(context)
         {
             _context = context;
         }
 
-        public async Task<List<Category>> GetAllCategoriesAsync()
+        public Task<List<Category>> GetAllCategoriesAsync()
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
                 .OrderBy(c => c.Kind)
+                .ThenBy(c => c.DisplayOrder)
                 .ThenBy(c => c.Title)
                 .ToListAsync();
         }
 
-        public async Task<List<Category>> GetCategoriesByKindAsync(int kind)
+        public Task<List<Category>> GetCategoriesByKindAsync(int kind)
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
                 .Where(c => (int)c.Kind == kind && !c.IsDelete)
-                .OrderBy(c => c.Title)
+                .OrderBy(c => c.DisplayOrder)
+                .ThenBy(c => c.Title)
                 .ToListAsync();
         }
 
-        public async Task<List<Category>> GetSubCategoriesAsync(Guid parentId)
+        public Task<List<Category>> GetSubCategoriesAsync(Guid parentId)
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
                 .Where(c => c.ParentId == parentId && !c.IsDelete)
-                .OrderBy(c => c.Title)
+                .OrderBy(c => c.DisplayOrder)
+                .ThenBy(c => c.Title)
                 .ToListAsync();
         }
 
-        public async Task<Category> GetCategoryByCategoryIdAsync(Guid categoryId)
+        public Task<Category?> GetCategoryByCategoryIdAsync(Guid categoryId)
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
                 .FirstOrDefaultAsync(c => c.Id == categoryId && !c.IsDelete);
         }
 
-        public async Task<List<Category>> GetCategoriesForShowAsync()
+        /// <summary>
+        /// ریشه‌های فعال برای منوی سایت — فقط دسته‌های نوع آماده (Kind = 1)،
+        /// مرتب بر اساس DisplayOrder سپس عنوان.
+        /// </summary>
+        public Task<List<Category>> GetCategoriesForShowAsync()
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
-                .Where(c => !c.IsDelete && c.IsActive && c.ShowInMenu && c.ParentId == null)
-                .OrderBy(c => c.Title)
+                .Where(c => !c.IsDelete
+                    && c.IsActive
+                    && c.ShowInMenu
+                    && c.ParentId == null
+                    && c.Kind == CategoryKind.Ready)
+                .OrderBy(c => c.DisplayOrder)
+                .ThenBy(c => c.Title)
                 .ToListAsync();
         }
 
-        public async Task<List<Category>> GetSubCategoriesForShowAsync(Guid categoryId)
+        public Task<List<Category>> GetSubCategoriesForShowAsync(Guid categoryId)
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
                 .Where(c => !c.IsDelete && c.IsActive && c.ShowInMenu && c.ParentId == categoryId)
-                .OrderBy(c => c.Title)
+                .OrderBy(c => c.DisplayOrder)
+                .ThenBy(c => c.Title)
                 .ToListAsync();
         }
 
-        public async Task<List<Category>> GetCategoriesForAddAsync()
+        public Task<List<Category>> GetCategoriesForAddAsync()
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
                 .Where(c => !c.IsDelete && c.ParentId == null)
-                .OrderBy(c => c.Title)
+                .OrderBy(c => c.DisplayOrder)
+                .ThenBy(c => c.Title)
                 .ToListAsync();
         }
 
-        public async Task<List<Category>> GetSubCategoriesForAddAsync(Guid categoryId)
+        public Task<List<Category>> GetSubCategoriesForAddAsync(Guid categoryId)
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
                 .Where(c => !c.IsDelete && c.ParentId == categoryId)
-                .OrderBy(c => c.Title)
+                .OrderBy(c => c.DisplayOrder)
+                .ThenBy(c => c.Title)
                 .ToListAsync();
         }
 
-        public async Task<int> CountCategoriesAsync()
+        public Task<int> CountCategoriesAsync()
         {
-            return await _context.Categories
+            return _context.ProductGroups
                 .AsNoTracking()
                 .CountAsync(c => !c.IsDelete);
+        }
+
+        /// <summary>بررسی یکتا بودن اسلاگ بین دسته‌های حذف‌نشده.</summary>
+        public Task<bool> SlugExistsAsync(string slug, Guid? excludeId = null)
+        {
+            return _context.ProductGroups
+                .AsNoTracking()
+                .AnyAsync(c => !c.IsDelete
+                    && c.Slug == slug
+                    && (excludeId == null || c.Id != excludeId.Value));
+        }
+
+        /// <summary>بررسی وجود زیردسته‌های فعال برای یک دسته.</summary>
+        public Task<bool> HasActiveChildrenAsync(Guid categoryId)
+        {
+            return _context.ProductGroups
+                .AsNoTracking()
+                .AnyAsync(c => c.ParentId == categoryId && !c.IsDelete);
         }
 
         public async Task SoftDeleteFromCategoryAsync(IEnumerable<Guid> categoryIds)
         {
             var ids = categoryIds.ToList();
-            var categories = await _context.Categories
+            var categories = await _context.ProductGroups
                 .Where(c => ids.Contains(c.Id))
                 .ToListAsync();
 
