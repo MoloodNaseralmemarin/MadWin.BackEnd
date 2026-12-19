@@ -20,7 +20,7 @@ namespace MadWin.Infrastructure.Repositories
             _context = context;
         }
 
-        /// <summary>همهٔ محصول‌ها با دسته و برند، برای پنل مدیریت.</summary>
+        /// <summary>Ù‡Ù…Ù‡Ù” Ù…Ø­ØµÙˆÙ„â€ŒÙ‡Ø§ Ø¨Ø§ Ø¯Ø³ØªÙ‡ Ùˆ Ø¨Ø±Ù†Ø¯ØŒ Ø¨Ø±Ø§ÛŒ Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª.</summary>
         public Task<List<Product>> GetAllProductsAsync()
         {
             return _context.Products
@@ -28,11 +28,12 @@ namespace MadWin.Infrastructure.Repositories
                 .Include(p => p.Category)
                 .Include(p => p.Brand)
                 .Include(p => p.ProductColors).ThenInclude(pc => pc.Color)
+                .Include(p => p.ProductGalleries)
                 .OrderByDescending(p => p.CreateDate)
                 .ToListAsync();
         }
 
-        /// <summary>یک محصول با کل جزئیات (گالری، رنگ‌ها، برند، دسته).</summary>
+        /// <summary>ÛŒÚ© Ù…Ø­ØµÙˆÙ„ Ø¨Ø§ Ú©Ù„ Ø¬Ø²Ø¦ÛŒØ§Øª (Ú¯Ø§Ù„Ø±ÛŒØŒ Ø±Ù†Ú¯â€ŒÙ‡Ø§ØŒ Ø¨Ø±Ù†Ø¯ØŒ Ø¯Ø³ØªÙ‡).</summary>
         public Task<Product?> GetProductByIdAsync(Guid productId)
         {
             return _context.Products
@@ -44,7 +45,7 @@ namespace MadWin.Infrastructure.Repositories
                 .FirstOrDefaultAsync(p => p.Id == productId && !p.IsDelete);
         }
 
-        /// <summary>یک محصولِ ردیابی‌شده با رنگ‌هایش — فقط برای عملیات ویرایش.</summary>
+        /// <summary>ÛŒÚ© Ù…Ø­ØµÙˆÙ„Ù Ø±Ø¯ÛŒØ§Ø¨ÛŒâ€ŒØ´Ø¯Ù‡ Ø¨Ø§ Ø±Ù†Ú¯â€ŒÙ‡Ø§ÛŒØ´ â€” ÙÙ‚Ø· Ø¨Ø±Ø§ÛŒ Ø¹Ù…Ù„ÛŒØ§Øª ÙˆÛŒØ±Ø§ÛŒØ´.</summary>
         public Task<Product?> GetTrackedProductForUpdateAsync(Guid productId)
         {
             return _context.Products
@@ -52,7 +53,7 @@ namespace MadWin.Infrastructure.Repositories
                 .FirstOrDefaultAsync(p => p.Id == productId && !p.IsDelete);
         }
 
-        /// <summary>محصولِ فعال بر اساس اسلاگ، با گالری و رنگ‌ها.</summary>
+        /// <summary>Ù…Ø­ØµÙˆÙ„Ù ÙØ¹Ø§Ù„ Ø¨Ø± Ø§Ø³Ø§Ø³ Ø§Ø³Ù„Ø§Ú¯ØŒ Ø¨Ø§ Ú¯Ø§Ù„Ø±ÛŒ Ùˆ Ø±Ù†Ú¯â€ŒÙ‡Ø§.</summary>
         public Task<Product?> GetProductBySlugAsync(string slug)
         {
             return _context.Products
@@ -65,8 +66,8 @@ namespace MadWin.Infrastructure.Repositories
         }
 
         /// <summary>
-        /// فهرست محصولات قابل‌نمایش در فروشگاه: فقط محصول‌های حذف‌نشده و موجود،
-        /// با امکان فیلتر بر اساس دسته یا برند. مرتب: جدیدترین ابتدا.
+        /// ÙÙ‡Ø±Ø³Øª Ù…Ø­ØµÙˆÙ„Ø§Øª Ù‚Ø§Ø¨Ù„â€ŒÙ†Ù…Ø§ÛŒØ´ Ø¯Ø± ÙØ±ÙˆØ´Ú¯Ø§Ù‡: ÙÙ‚Ø· Ù…Ø­ØµÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ø­Ø°Ùâ€ŒÙ†Ø´Ø¯Ù‡ Ùˆ Ù…ÙˆØ¬ÙˆØ¯ØŒ
+        /// Ø¨Ø§ Ø§Ù…Ú©Ø§Ù† ÙÛŒÙ„ØªØ± Ø¨Ø± Ø§Ø³Ø§Ø³ Ø¯Ø³ØªÙ‡ ÛŒØ§ Ø¨Ø±Ù†Ø¯. Ù…Ø±ØªØ¨: Ø¬Ø¯ÛŒØ¯ØªØ±ÛŒÙ† Ø§Ø¨ØªØ¯Ø§.
         /// </summary>
         public Task<List<Product>> GetProductsForShowAsync(Guid? categoryId = null, Guid? brandId = null)
         {
@@ -75,6 +76,7 @@ namespace MadWin.Infrastructure.Repositories
                 .Include(p => p.Category)
                 .Include(p => p.Brand)
                 .Include(p => p.ProductColors).ThenInclude(pc => pc.Color)
+                .Include(p => p.ProductGalleries)
                 .Where(p => !p.IsDelete && p.IsAvailable)
                 .Where(p => categoryId == null || p.CategoryId == categoryId.Value)
                 .Where(p => brandId == null || p.BrandId == brandId.Value)
@@ -104,19 +106,20 @@ namespace MadWin.Infrastructure.Repositories
                 .ToListAsync();
         }
 
-        /// <summary>محصولات دارای تخفیف — برای نوار پیشنهادهای ویژه.</summary>
+        /// <summary>Ù…Ø­ØµÙˆÙ„Ø§Øª Ø¯Ø§Ø±Ø§ÛŒ ØªØ®ÙÛŒÙ â€” Ø¨Ø±Ø§ÛŒ Ù†ÙˆØ§Ø± Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯Ù‡Ø§ÛŒ ÙˆÛŒÚ˜Ù‡.</summary>
         public Task<List<Product>> GetDiscountedProductsAsync(int count)
         {
             return _context.Products
                 .AsNoTracking()
                 .Include(p => p.ProductColors).ThenInclude(pc => pc.Color)
+                .Include(p => p.ProductGalleries)
                 .Where(p => !p.IsDelete && p.IsAvailable && p.DiscountedPrice != null && p.DiscountedPrice < p.Price)
                 .OrderByDescending(p => p.CreateDate)
                 .Take(count)
                 .ToListAsync();
         }
 
-        /// <summary>بررسی یکتا بودن اسلاگ بین محصول‌های حذف‌نشده (اسلاگ اختیاری است).</summary>
+        /// <summary>Ø¨Ø±Ø±Ø³ÛŒ ÛŒÚ©ØªØ§ Ø¨ÙˆØ¯Ù† Ø§Ø³Ù„Ø§Ú¯ Ø¨ÛŒÙ† Ù…Ø­ØµÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ø­Ø°Ùâ€ŒÙ†Ø´Ø¯Ù‡ (Ø§Ø³Ù„Ø§Ú¯ Ø§Ø®ØªÛŒØ§Ø±ÛŒ Ø§Ø³Øª).</summary>
         public Task<bool> SlugExistsAsync(string slug, Guid? excludeId = null)
         {
             return _context.Products
@@ -133,7 +136,7 @@ namespace MadWin.Infrastructure.Repositories
                 .CountAsync(p => !p.IsDelete);
         }
 
-        /// <summary>آیا دسته توسط محصولی رفرنس شده است؟</summary>
+        /// <summary>Ø¢ÛŒØ§ Ø¯Ø³ØªÙ‡ ØªÙˆØ³Ø· Ù…Ø­ØµÙˆÙ„ÛŒ Ø±ÙØ±Ù†Ø³ Ø´Ø¯Ù‡ Ø§Ø³ØªØŸ</summary>
         public Task<bool> CategoryIsReferencedAsync(Guid categoryId)
         {
             return _context.Products
@@ -142,8 +145,8 @@ namespace MadWin.Infrastructure.Repositories
         }
 
         /// <summary>
-        /// ثبت سابقهٔ قیمت. قیمت نهایی فاکتور در FactorDetail.UnitPrice اسنپ‌شات
-        /// می‌شود، این جدول صرفاً تاریخچهٔ تغییرات را برای مدیریت نگه می‌دارد.
+        /// Ø«Ø¨Øª Ø³Ø§Ø¨Ù‚Ù‡Ù” Ù‚ÛŒÙ…Øª. Ù‚ÛŒÙ…Øª Ù†Ù‡Ø§ÛŒÛŒ ÙØ§Ú©ØªÙˆØ± Ø¯Ø± FactorDetail.UnitPrice Ø§Ø³Ù†Ù¾â€ŒØ´Ø§Øª
+        /// Ù…ÛŒâ€ŒØ´ÙˆØ¯ØŒ Ø§ÛŒÙ† Ø¬Ø¯ÙˆÙ„ ØµØ±ÙØ§Ù‹ ØªØ§Ø±ÛŒØ®Ú†Ù‡Ù” ØªØºÛŒÛŒØ±Ø§Øª Ø±Ø§ Ø¨Ø±Ø§ÛŒ Ù…Ø¯ÛŒØ±ÛŒØª Ù†Ú¯Ù‡ Ù…ÛŒâ€ŒØ¯Ø§Ø±Ø¯.
         /// </summary>
         public async Task AddPriceHistoryAsync(Guid productId, decimal newPrice, decimal? oldPrice, string? note = null)
         {
@@ -184,7 +187,7 @@ namespace MadWin.Infrastructure.Repositories
                 .FirstOrDefaultAsync(g => g.Id == galleryId && !g.IsDelete);
         }
 
-        /// <summary>افزودن یک تصویر به گالری محصول.</summary>
+        /// <summary>Ø§ÙØ²ÙˆØ¯Ù† ÛŒÚ© ØªØµÙˆÛŒØ± Ø¨Ù‡ Ú¯Ø§Ù„Ø±ÛŒ Ù…Ø­ØµÙˆÙ„.</summary>
         public async Task AddGalleryAsync(ProductGallery gallery)
         {
             gallery.CreateDate = DateTime.UtcNow;

@@ -15,6 +15,10 @@ public sealed record ProductGalleryDto(
     int DisplayOrder);
 
 /// <summary>کارت محصول در فهرست فروشگاه — فقط فیلدهای لازم نمایش.</summary>
+/// <remarks>
+/// گالری (به‌صورت خلاصه) برای پیش‌نمایش تصاویر روی کارت ارسال می‌شود: تصویر
+/// شاخص اصلی و چند تصویر کوچک کنار آن که با هاور شدن جایگزین می‌شوند.
+/// </remarks>
 public sealed record ProductListItemDto(
     Guid Id,
     string Title,
@@ -26,7 +30,8 @@ public sealed record ProductListItemDto(
     string? CategoryTitle,
     string? CategorySlug,
     string? BrandTitle,
-    IReadOnlyList<ProductColorDto> Colors);
+    IReadOnlyList<ProductColorDto> Colors,
+    IReadOnlyList<ProductGalleryDto> Galleries);
 
 /// <summary>جزئیات کامل محصول برای صفحهٔ محصول و ویرایش مدیریت.</summary>
 public sealed record ProductDetailDto(
@@ -79,9 +84,6 @@ public sealed record CreateProductRequest
     [RegularExpression("^[a-z0-9]+(?:-[a-z0-9]+)*$",
         ErrorMessage = "اسلاگ فقط باید شامل حروف کوچک لاتین، عدد و خط تیره باشد.")]
     public string? Slug { get; set; }
-
-    [StringLength(100)]
-    public string? Size { get; set; }
 
     [StringLength(300)]
     public string? MainImageFileName { get; set; }

@@ -6,14 +6,14 @@ using Microsoft.AspNetCore.Mvc;
 namespace MadWin.Api.Controllers;
 
 /// <summary>
-/// مدیریت محصولات فروشگاه: لیست عمومی، جزئیات محصول، و CRUD پنل مدیریت
-/// همراه با رنگ‌ها (حداکثر دو رنگ)، برند، تصویر شاخص و گالری تصاویر.
+/// Ù…Ø¯ÛŒØ±ÛŒØª Ù…Ø­ØµÙˆÙ„Ø§Øª ÙØ±ÙˆØ´Ú¯Ø§Ù‡: Ù„ÛŒØ³Øª Ø¹Ù…ÙˆÙ…ÛŒØŒ Ø¬Ø²Ø¦ÛŒØ§Øª Ù…Ø­ØµÙˆÙ„ØŒ Ùˆ CRUD Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª
+/// Ù‡Ù…Ø±Ø§Ù‡ Ø¨Ø§ Ø±Ù†Ú¯â€ŒÙ‡Ø§ (Ø­Ø¯Ø§Ú©Ø«Ø± Ø¯Ùˆ Ø±Ù†Ú¯)ØŒ Ø¨Ø±Ù†Ø¯ØŒ ØªØµÙˆÛŒØ± Ø´Ø§Ø®Øµ Ùˆ Ú¯Ø§Ù„Ø±ÛŒ ØªØµØ§ÙˆÛŒØ±.
 /// </summary>
 [ApiController]
 [Route("api/products")]
 public sealed class ProductsController : ControllerBase
 {
-    /// <summary>حداکثر تعداد رنگ قابل ثبت برای هر محصول.</summary>
+    /// <summary>Ø­Ø¯Ø§Ú©Ø«Ø± ØªØ¹Ø¯Ø§Ø¯ Ø±Ù†Ú¯ Ù‚Ø§Ø¨Ù„ Ø«Ø¨Øª Ø¨Ø±Ø§ÛŒ Ù‡Ø± Ù…Ø­ØµÙˆÙ„.</summary>
     private const int MaxColorsPerProduct = 2;
 
     private readonly IProductRepository _products;
@@ -34,8 +34,8 @@ public sealed class ProductsController : ControllerBase
     }
 
     /// <summary>
-    /// فهرست محصولات فروشگاه: فقط محصول‌های موجود و فعال. فیلتر اختیاری
-    /// بر اساس دسته یا برند.
+    /// ÙÙ‡Ø±Ø³Øª Ù…Ø­ØµÙˆÙ„Ø§Øª ÙØ±ÙˆØ´Ú¯Ø§Ù‡: ÙÙ‚Ø· Ù…Ø­ØµÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ù…ÙˆØ¬ÙˆØ¯ Ùˆ ÙØ¹Ø§Ù„. ÙÛŒÙ„ØªØ± Ø§Ø®ØªÛŒØ§Ø±ÛŒ
+    /// Ø¨Ø± Ø§Ø³Ø§Ø³ Ø¯Ø³ØªÙ‡ ÛŒØ§ Ø¨Ø±Ù†Ø¯.
     /// </summary>
     [HttpGet]
     [ProducesResponseType<List<ProductListItemDto>>(StatusCodes.Status200OK)]
@@ -48,7 +48,7 @@ public sealed class ProductsController : ControllerBase
         return Ok(items.Select(MapToListItem).ToList());
     }
 
-    /// <summary>محصولات تخفیف‌دار (پیشنهادهای ویژه).</summary>
+    /// <summary>Ù…Ø­ØµÙˆÙ„Ø§Øª ØªØ®ÙÛŒÙâ€ŒØ¯Ø§Ø± (Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯Ù‡Ø§ÛŒ ÙˆÛŒÚ˜Ù‡).</summary>
     [HttpGet("discounted")]
     [ProducesResponseType<List<ProductListItemDto>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<List<ProductListItemDto>>> GetDiscounted(
@@ -59,7 +59,7 @@ public sealed class ProductsController : ControllerBase
         return Ok(items.Select(MapToListItem).ToList());
     }
 
-    /// <summary>همهٔ محصولات برای پنل مدیریت (شامل ناموجودها).</summary>
+    /// <summary>Ù‡Ù…Ù‡Ù” Ù…Ø­ØµÙˆÙ„Ø§Øª Ø¨Ø±Ø§ÛŒ Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª (Ø´Ø§Ù…Ù„ Ù†Ø§Ù…ÙˆØ¬ÙˆØ¯Ù‡Ø§).</summary>
     [HttpGet("admin")]
     [ProducesResponseType<List<ProductListItemDto>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<List<ProductListItemDto>>> GetAllForAdmin(CancellationToken cancellationToken)
@@ -68,7 +68,7 @@ public sealed class ProductsController : ControllerBase
         return Ok(items.Select(MapToListItem).ToList());
     }
 
-    /// <summary>جزئیات محصولِ فعال بر اساس اسلاگ (صفحهٔ محصول).</summary>
+    /// <summary>Ø¬Ø²Ø¦ÛŒØ§Øª Ù…Ø­ØµÙˆÙ„Ù ÙØ¹Ø§Ù„ Ø¨Ø± Ø§Ø³Ø§Ø³ Ø§Ø³Ù„Ø§Ú¯ (ØµÙØ­Ù‡Ù” Ù…Ø­ØµÙˆÙ„).</summary>
     [HttpGet("by-slug/{slug}")]
     [ProducesResponseType<ProductDetailDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -78,7 +78,7 @@ public sealed class ProductsController : ControllerBase
         return product is null ? NotFound() : Ok(MapToDetail(product));
     }
 
-    /// <summary>جزئیات کامل یک محصول بر اساس شناسه (پنل مدیریت).</summary>
+    /// <summary>Ø¬Ø²Ø¦ÛŒØ§Øª Ú©Ø§Ù…Ù„ ÛŒÚ© Ù…Ø­ØµÙˆÙ„ Ø¨Ø± Ø§Ø³Ø§Ø³ Ø´Ù†Ø§Ø³Ù‡ (Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª).</summary>
     [HttpGet("{id:guid}")]
     [ProducesResponseType<ProductDetailDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -88,7 +88,7 @@ public sealed class ProductsController : ControllerBase
         return product is null ? NotFound() : Ok(MapToDetail(product));
     }
 
-    /// <summary>گالری تصاویر یک محصول.</summary>
+    /// <summary>Ú¯Ø§Ù„Ø±ÛŒ ØªØµØ§ÙˆÛŒØ± ÛŒÚ© Ù…Ø­ØµÙˆÙ„.</summary>
     [HttpGet("{id:guid}/galleries")]
     [ProducesResponseType<List<ProductGalleryDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -106,7 +106,7 @@ public sealed class ProductsController : ControllerBase
         return Ok(galleries.Select(MapToGallery).ToList());
     }
 
-    /// <summary>افزودن یک تصویر به گالری محصول.</summary>
+    /// <summary>Ø§ÙØ²ÙˆØ¯Ù† ÛŒÚ© ØªØµÙˆÛŒØ± Ø¨Ù‡ Ú¯Ø§Ù„Ø±ÛŒ Ù…Ø­ØµÙˆÙ„.</summary>
     [HttpPost("{id:guid}/galleries")]
     [ProducesResponseType<ProductGalleryDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -136,7 +136,7 @@ public sealed class ProductsController : ControllerBase
         return CreatedAtAction(nameof(GetGalleries), new { id }, MapToGallery(gallery));
     }
 
-    /// <summary>حذف نرم یک تصویر از گالری محصول.</summary>
+    /// <summary>Ø­Ø°Ù Ù†Ø±Ù… ÛŒÚ© ØªØµÙˆÛŒØ± Ø§Ø² Ú¯Ø§Ù„Ø±ÛŒ Ù…Ø­ØµÙˆÙ„.</summary>
     [HttpDelete("{id:guid}/galleries/{galleryId:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -157,7 +157,7 @@ public sealed class ProductsController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>ایجاد محصول جدید.</summary>
+    /// <summary>Ø§ÛŒØ¬Ø§Ø¯ Ù…Ø­ØµÙˆÙ„ Ø¬Ø¯ÛŒØ¯.</summary>
     [HttpPost]
     [ProducesResponseType<ProductDetailDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -172,8 +172,8 @@ public sealed class ProductsController : ControllerBase
             return BadRequest(new ProblemDetails
             {
                 Status = StatusCodes.Status400BadRequest,
-                Title = "دسته‌بندی وجود ندارد",
-                Detail = "شناسهٔ دسته‌بندی ارسالی در سیستم یافت نشد."
+                Title = "Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯",
+                Detail = "Ø´Ù†Ø§Ø³Ù‡Ù” Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø§Ø±Ø³Ø§Ù„ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ… ÛŒØ§ÙØª Ù†Ø´Ø¯."
             });
         }
 
@@ -185,8 +185,8 @@ public sealed class ProductsController : ControllerBase
                 return BadRequest(new ProblemDetails
                 {
                     Status = StatusCodes.Status400BadRequest,
-                    Title = "برند وجود ندارد",
-                    Detail = "شناسهٔ برند ارسالی در سیستم یافت نشد."
+                    Title = "Ø¨Ø±Ù†Ø¯ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯",
+                    Detail = "Ø´Ù†Ø§Ø³Ù‡Ù” Ø¨Ø±Ù†Ø¯ Ø§Ø±Ø³Ø§Ù„ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ… ÛŒØ§ÙØª Ù†Ø´Ø¯."
                 });
             }
         }
@@ -197,8 +197,8 @@ public sealed class ProductsController : ControllerBase
             return BadRequest(new ProblemDetails
             {
                 Status = StatusCodes.Status400BadRequest,
-                Title = "تعداد رنگ نامعتبر است",
-                Detail = $"هر محصول حداکثر می‌تواند {MaxColorsPerProduct} رنگ داشته باشد."
+                Title = "ØªØ¹Ø¯Ø§Ø¯ Ø±Ù†Ú¯ Ù†Ø§Ù…Ø¹ØªØ¨Ø± Ø§Ø³Øª",
+                Detail = $"Ù‡Ø± Ù…Ø­ØµÙˆÙ„ Ø­Ø¯Ø§Ú©Ø«Ø± Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ {MaxColorsPerProduct} Ø±Ù†Ú¯ Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´Ø¯."
             });
         }
 
@@ -208,8 +208,8 @@ public sealed class ProductsController : ControllerBase
             return Conflict(new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,
-                Title = "اسلاگ تکراری است",
-                Detail = "محصول فعال دیگری با این اسلاگ وجود دارد."
+                Title = "Ø§Ø³Ù„Ø§Ú¯ ØªÚ©Ø±Ø§Ø±ÛŒ Ø§Ø³Øª",
+                Detail = "Ù…Ø­ØµÙˆÙ„ ÙØ¹Ø§Ù„ Ø¯ÛŒÚ¯Ø±ÛŒ Ø¨Ø§ Ø§ÛŒÙ† Ø§Ø³Ù„Ø§Ú¯ ÙˆØ¬ÙˆØ¯ Ø¯Ø§Ø±Ø¯."
             });
         }
 
@@ -221,8 +221,8 @@ public sealed class ProductsController : ControllerBase
             return BadRequest(new ProblemDetails
             {
                 Status = StatusCodes.Status400BadRequest,
-                Title = "رنگ نامعتبر",
-                Detail = "یکی از شناسه‌های رنگ ارسالی فعال یا موجود نیست."
+                Title = "Ø±Ù†Ú¯ Ù†Ø§Ù…Ø¹ØªØ¨Ø±",
+                Detail = "ÛŒÚ©ÛŒ Ø§Ø² Ø´Ù†Ø§Ø³Ù‡â€ŒÙ‡Ø§ÛŒ Ø±Ù†Ú¯ Ø§Ø±Ø³Ø§Ù„ÛŒ ÙØ¹Ø§Ù„ ÛŒØ§ Ù…ÙˆØ¬ÙˆØ¯ Ù†ÛŒØ³Øª."
             });
         }
 
@@ -252,14 +252,14 @@ public sealed class ProductsController : ControllerBase
             .ToList();
 
         await _products.AddAsync(product);
-        await _products.AddPriceHistoryAsync(product.Id, request.Price, null, "ایجاد محصول");
+        await _products.AddPriceHistoryAsync(product.Id, request.Price, null, "Ø§ÛŒØ¬Ø§Ø¯ Ù…Ø­ØµÙˆÙ„");
         await _products.SaveChangesAsync();
 
         var result = await _products.GetProductByIdAsync(product.Id);
         return CreatedAtAction(nameof(GetById), new { id = product.Id }, MapToDetail(result!));
     }
 
-    /// <summary>ویرایش محصول. در صورت تغییر قیمت پایه، سابقهٔ قیمت ثبت می‌شود.</summary>
+    /// <summary>ÙˆÛŒØ±Ø§ÛŒØ´ Ù…Ø­ØµÙˆÙ„. Ø¯Ø± ØµÙˆØ±Øª ØªØºÛŒÛŒØ± Ù‚ÛŒÙ…Øª Ù¾Ø§ÛŒÙ‡ØŒ Ø³Ø§Ø¨Ù‚Ù‡Ù” Ù‚ÛŒÙ…Øª Ø«Ø¨Øª Ù…ÛŒâ€ŒØ´ÙˆØ¯.</summary>
     [HttpPut("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -282,8 +282,8 @@ public sealed class ProductsController : ControllerBase
             return BadRequest(new ProblemDetails
             {
                 Status = StatusCodes.Status400BadRequest,
-                Title = "دسته‌بندی وجود ندارد",
-                Detail = "شناسهٔ دسته‌بندی ارسالی در سیستم یافت نشد."
+                Title = "Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯",
+                Detail = "Ø´Ù†Ø§Ø³Ù‡Ù” Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø§Ø±Ø³Ø§Ù„ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ… ÛŒØ§ÙØª Ù†Ø´Ø¯."
             });
         }
 
@@ -295,8 +295,8 @@ public sealed class ProductsController : ControllerBase
                 return BadRequest(new ProblemDetails
                 {
                     Status = StatusCodes.Status400BadRequest,
-                    Title = "برند وجود ندارد",
-                    Detail = "شناسهٔ برند ارسالی در سیستم یافت نشد."
+                    Title = "Ø¨Ø±Ù†Ø¯ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯",
+                    Detail = "Ø´Ù†Ø§Ø³Ù‡Ù” Ø¨Ø±Ù†Ø¯ Ø§Ø±Ø³Ø§Ù„ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ… ÛŒØ§ÙØª Ù†Ø´Ø¯."
                 });
             }
         }
@@ -307,8 +307,8 @@ public sealed class ProductsController : ControllerBase
             return BadRequest(new ProblemDetails
             {
                 Status = StatusCodes.Status400BadRequest,
-                Title = "تعداد رنگ نامعتبر است",
-                Detail = $"هر محصول حداکثر می‌تواند {MaxColorsPerProduct} رنگ داشته باشد."
+                Title = "ØªØ¹Ø¯Ø§Ø¯ Ø±Ù†Ú¯ Ù†Ø§Ù…Ø¹ØªØ¨Ø± Ø§Ø³Øª",
+                Detail = $"Ù‡Ø± Ù…Ø­ØµÙˆÙ„ Ø­Ø¯Ø§Ú©Ø«Ø± Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ {MaxColorsPerProduct} Ø±Ù†Ú¯ Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´Ø¯."
             });
         }
 
@@ -317,8 +317,8 @@ public sealed class ProductsController : ControllerBase
             return Conflict(new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,
-                Title = "اسلاگ تکراری است",
-                Detail = "محصول فعال دیگری با این اسلاگ وجود دارد."
+                Title = "Ø§Ø³Ù„Ø§Ú¯ ØªÚ©Ø±Ø§Ø±ÛŒ Ø§Ø³Øª",
+                Detail = "Ù…Ø­ØµÙˆÙ„ ÙØ¹Ø§Ù„ Ø¯ÛŒÚ¯Ø±ÛŒ Ø¨Ø§ Ø§ÛŒÙ† Ø§Ø³Ù„Ø§Ú¯ ÙˆØ¬ÙˆØ¯ Ø¯Ø§Ø±Ø¯."
             });
         }
 
@@ -330,8 +330,8 @@ public sealed class ProductsController : ControllerBase
             return BadRequest(new ProblemDetails
             {
                 Status = StatusCodes.Status400BadRequest,
-                Title = "رنگ نامعتبر",
-                Detail = "یکی از شناسه‌های رنگ ارسالی فعال یا موجود نیست."
+                Title = "Ø±Ù†Ú¯ Ù†Ø§Ù…Ø¹ØªØ¨Ø±",
+                Detail = "ÛŒÚ©ÛŒ Ø§Ø² Ø´Ù†Ø§Ø³Ù‡â€ŒÙ‡Ø§ÛŒ Ø±Ù†Ú¯ Ø§Ø±Ø³Ø§Ù„ÛŒ ÙØ¹Ø§Ù„ ÛŒØ§ Ù…ÙˆØ¬ÙˆØ¯ Ù†ÛŒØ³Øª."
             });
         }
 
@@ -349,7 +349,7 @@ public sealed class ProductsController : ControllerBase
         product.Tags = request.Tags;
         product.IsAvailable = request.IsAvailable;
 
-        // جابجایی رنگ‌ها: رکوردهای واسط پاک و دوباره ساخته می‌شوند.
+        // Ø¬Ø§Ø¨Ø¬Ø§ÛŒÛŒ Ø±Ù†Ú¯â€ŒÙ‡Ø§: Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ÛŒ ÙˆØ§Ø³Ø· Ù¾Ø§Ú© Ùˆ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø³Ø§Ø®ØªÙ‡ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.
         product.ProductColors.Clear();
         foreach (var color in colors)
         {
@@ -361,10 +361,10 @@ public sealed class ProductsController : ControllerBase
             });
         }
 
-        // ثبت سابقهٔ قیمت فقط در صورت تغییر قیمت پایه.
+        // Ø«Ø¨Øª Ø³Ø§Ø¨Ù‚Ù‡Ù” Ù‚ÛŒÙ…Øª ÙÙ‚Ø· Ø¯Ø± ØµÙˆØ±Øª ØªØºÛŒÛŒØ± Ù‚ÛŒÙ…Øª Ù¾Ø§ÛŒÙ‡.
         if (oldPrice != request.Price)
         {
-            await _products.AddPriceHistoryAsync(product.Id, request.Price, oldPrice, "ویرایش محصول");
+            await _products.AddPriceHistoryAsync(product.Id, request.Price, oldPrice, "ÙˆÛŒØ±Ø§ÛŒØ´ Ù…Ø­ØµÙˆÙ„");
         }
 
         _products.Update(product);
@@ -373,7 +373,7 @@ public sealed class ProductsController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>موجود یا ناموجود کردن محصول.</summary>
+    /// <summary>Ù…ÙˆØ¬ÙˆØ¯ ÛŒØ§ Ù†Ø§Ù…ÙˆØ¬ÙˆØ¯ Ú©Ø±Ø¯Ù† Ù…Ø­ØµÙˆÙ„.</summary>
     [HttpPatch("{id:guid}/availability")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -396,7 +396,7 @@ public sealed class ProductsController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>حذف نرم محصول.</summary>
+    /// <summary>Ø­Ø°Ù Ù†Ø±Ù… Ù…Ø­ØµÙˆÙ„.</summary>
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -429,6 +429,11 @@ public sealed class ProductsController : ControllerBase
             .Where(pc => pc.Color is not null)
             .OrderBy(pc => pc.DisplayOrder)
             .Select(pc => new ProductColorDto(pc.Color.Id, pc.Color.Title, pc.Color.HexCode, pc.DisplayOrder))
+            .ToList(),
+        p.ProductGalleries
+            .Where(g => !g.IsDelete)
+            .OrderBy(g => g.DisplayOrder)
+            .Select(MapToGallery)
             .ToList());
 
     private static ProductDetailDto MapToDetail(Product p) => new(
